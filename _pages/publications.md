@@ -11,8 +11,7 @@ published: true
 
 ## Journal Papers
 
-0. <ins>**Thanh Linh Nguyen**</ins>, Nguyen Van Huynh, Quoc-Viet Pham, "<a href="https://arxiv.org/abs/2604.14886">Cooperate to Compete: Strategic Data Generation and Incentivization Framework for Coopetitive Cross-Silo Federated Learning
-</a>”, submitted to *IEEE Transactions on Mobile Computing (IEEE TMC)* [<span style="color:red">**IF: 9.2**</span>] - ***Under review*** (in collaboration with University of Liverpool, UK).
+0. <ins>**Thanh Linh Nguyen**</ins>, Nguyen Van Huynh, Quoc-Viet Pham, "<a href="https://arxiv.org/abs/2604.14886">Cooperate to Compete: Strategic Data Generation and Incentivization Framework for Coopetitive Cross-Silo Federated Learning </a>”, accepted in *IEEE Transactions on Mobile Computing (IEEE TMC)* [<span style="color:red">**IF: 8.8**</span>].(in collaboration with University of Liverpool, UK).
 
 0. <ins>**Thanh Linh Nguyen**</ins>, Marcela Tuler de Oliveira, An Braeken, Aaron Yi Ding, Quoc-Viet Pham, “<a href="https://ieeexplore.ieee.org/abstract/document/11359714">Towards Verifiable Federated Unlearning: Framework, Challenges, and The Road Ahead</a>,” in *IEEE Internet Computing*, vol. 30, no. 1, pp. 59-70, Jan.-Feb. 2026. (in collaboration with TU Delft, The Netherlands).
 
@@ -31,7 +30,7 @@ published: true
 
 ## Conference Papers
 
-0. <ins>**Thanh Linh Nguyen**</ins> and Q.-V. Pham, “<a href="http://arxiv.org/abs/2610.31786">Not All Retained Clients Are Equal: Client Selection for Federated Unlearning</a>,” in *Conference on Neural Information Processing Systems (NeurIPS) NewInML Workshop*, Paris, France, Dec. 2026.
+0. <ins>**Thanh Linh Nguyen**</ins> and Q.-V. Pham, “<a href="http://arxiv.org/abs/2610.31786">Not All Retained Clients Are Equal: Client Selection for Federated Unlearning</a>,” in *Conference on Neural Information Processing Systems (NeurIPS) NewInML Workshop*, Paris, France, Dec. 2026. [Poster]({{site.baseurl}}/assets/files/NeurIPS_poster.pdf)
 
 0. et al.,<ins>**Thanh Linh Nguyen**</ins>, et al., "XAI-Driven Runtime Validation for Zero-Touch Security Management in AI-Native 6G,” *Next Generation Communications (NextGCom) conference*, Kefalonia, Greece, 2026.
 
