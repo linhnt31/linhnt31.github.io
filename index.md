@@ -13,7 +13,7 @@ published: true
 </div>
 <div style="background:#e8f5e9; border-left:5px solid #13712e; border-radius:8px; padding:0.7em 1.2em; margin:0 0 1.6em; font-size:0.95rem;">
 <i class="fas fa-search" style="color:#2e7d32;"></i>&nbsp; <strong style="color:#2e7d32;">Seeking an AI internship position starting from June 2027.</strong>
-<span style="font-size:0.95rem;">&nbsp;<a href="{{site.baseurl}}/assets/files/Resume_Thanh-Linh_Nguyen.pdf" target="_blank" style="color:#e65100; font-weight:bold;"><i class="fas fa-file-pdf"></i>&nbsp;Resume</a></span>
+<span style="font-size:0.95rem;">&nbsp;<a href="{{site.baseurl}}/assets/files/Resume_Thanh-Linh_Nguyen.pdf" target="_blank" style="color:#e65100; font-weight:bold;"><i class="fas fa-file-pdf"></i>&nbsp;Resume</a>&nbsp;|&nbsp;<a href="{{site.baseurl}}/assets/files/CV_Thanh_Linh_Nguyen.pdf" target="_blank" style="color:#e65100; font-weight:bold;"><i class="fas fa-file-pdf"></i>&nbsp;Full CV</a></span>
 </div>
 
 ### <i class="fas fa-user-graduate" style="color:#2d84ac;"></i>&nbsp; Short Biography
