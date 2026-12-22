@@ -7,19 +7,17 @@ profile:
 published: true
 ---
 
-<div style="background:linear-gradient(135deg, #e6f2f8 0%, #f7fbfd 100%); border-left:5px solid #2d84ac; border-radius:8px; box-shadow:0 3px 12px rgba(45,132,172,0.18); padding:1.1em 1.4em; margin:1.2em 0 1.6em;">
-<p style="margin:0 0 0.4em; font-family:'Lato', sans-serif; font-weight:bold; font-size:1.3rem; color:#2d84ac;">Welcome to my personal space!</p>
-<p style="margin:0; font-size:1.02rem;">This is where I share my research updates, technical posts, travel memories, and stories of the wonderful people I've met along the way. Beyond AI, I am curious about <em>psychology</em>. My work models people as rational, strategic agents, yet psychology reminds me how much richer the human mind is: its <em>intelligence</em>, its <em>consciousness</em>, and the <em>unconscious</em> forces beneath them.</p>
-</div>
-<div style="background:#e8f5e9; border-left:5px solid #13712e; border-radius:8px; padding:0.7em 1.2em; margin:0 0 1.6em; font-size:0.95rem;">
-<i class="fas fa-search" style="color:#2e7d32;"></i>&nbsp; <strong style="color:#2e7d32;">Seeking an AI Research/Applied Scientist starting from August 2027.</strong>
+<p style="margin:0 0 1.6em; font-size:0.95rem;">
+<i class="fas fa-search" style="color:#2e7d32;"></i>&nbsp; <strong style="color:#2e7d32;">Seeking AI Research/Applied Scientist roles starting August 2027.</strong>
 <span style="font-size:0.95rem; white-space:nowrap;">&nbsp;<a href="{{site.baseurl}}/assets/files/Resume_Thanh-Linh_Nguyen.pdf" target="_blank" style="color:#e65100; font-weight:bold;"><i class="fas fa-file-pdf"></i>&nbsp;Resume</a>&nbsp;|&nbsp;<a href="{{site.baseurl}}/assets/files/CV_Thanh_Linh_Nguyen.pdf" target="_blank" style="color:#e65100; font-weight:bold;"><i class="fas fa-file-pdf"></i>&nbsp;Full CV</a></span>
-</div>
+</p>
 
 ### <i class="fas fa-user-graduate" style="color:#2d84ac;"></i>&nbsp; Short Biography
 I am **Linh**. I am currently a final-year PhD candidate in the fields of **Decentralized AI** and **Algorithmic Game Theory** at <a href="https://www.tcd.ie/">Trinity College Dublin, The University of Dublin</a>. My PhD is fully funded by the [School of Computer Science and Statistics, Trinity College Dublin](https://www.tcd.ie/scss/) and [Research Ireland ADVANCE CRT](https://www.advance-crt.ie/). 
 
-My work focuses on **Federated Learning/Unlearning** paired with **Incentive Mechanisms**. I design ***game-theoretic incentive frameworks*** for organizations, such as hospitals and banks, that train AI models together while sharing only model parameters. These organizations both [cooperate and compete](https://en.wikipedia.org/wiki/Coopetition), and each keeps its local resources (e.g., data quality, computing power) private from other organizations ([information asymmetry](https://en.wikipedia.org/wiki/Information_asymmetry)). My frameworks help them decide how much to contribute, reward them in proportion to their marginal contributions, and preserve their verifiable [*right to be forgotten*](https://en.wikipedia.org/wiki/Right_to_be_forgotten). 
+My work focuses on **Federated Learning/Unlearning** paired with **Incentive Mechanisms**. I design ***game-theoretic incentive frameworks*** for organizations, such as hospitals and banks, that train AI models together while sharing only model parameters. These organizations both [cooperate and compete](https://en.wikipedia.org/wiki/Coopetition), and each keeps its local resources (e.g., data quality, computing power) private from other organizations ([information asymmetry](https://en.wikipedia.org/wiki/Information_asymmetry)). My frameworks help them decide how much to contribute, reward them in proportion to their marginal contributions, and preserve their verifiable [*right to be forgotten*](https://en.wikipedia.org/wiki/Right_to_be_forgotten). For example, [***R3T***](https://arxiv.org/abs/2503.07869) uses contracts to reward clients for contributing during critical learning periods. [***CoCoGen+***]({{site.baseurl}}/publications/cocogen/) tells competing organizations how much synthetic data to generate and how to compensate one another. [***PDF***](https://arxiv.org/abs/2610.31786) selects which retained clients should take part in federated unlearning. [***VeriFUL***](https://arxiv.org/abs/2510.00833) is a framework for verifiable federated unlearning that lets clients check that their data has been forgotten. 
+
+Beyond AI, I am curious about <em>psychology</em>. My work models people as rational, strategic agents, yet psychology reminds me how much richer the human mind is: its <em>intelligence</em>, its <em>consciousness</em>, and the <em>unconscious</em> forces beneath them.
 
 <div style="background:#f8fafb; border:1px solid #dde7ec; border-top:4px solid #2d84ac; border-radius:8px; padding:0.8em 1.3em 0.4em; margin:1.4em 0;" markdown="1">
 
