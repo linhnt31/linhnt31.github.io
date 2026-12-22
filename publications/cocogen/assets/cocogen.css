@@ -70,7 +70,6 @@ sub, sup { line-height: 0 }
 .author-list { margin-top: 26px; font-size: 16px; font-weight: 600; letter-spacing: -.01em }
 .author-list a:hover, .affiliations a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: .2em }
 .author-list sup, .affiliations li::before { color: var(--accent); font-size: 11px; font-weight: 700; margin-left: 2px }
-.author-list .mail { margin-left: 3px; color: var(--muted); font-weight: 500; font-size: 13px }
 .affiliations { margin-top: 8px; font-size: 13.5px; color: var(--muted); counter-reset: aff }
 .affiliations li { counter-increment: aff }
 .affiliations li::before { content: counter(aff); vertical-align: super; line-height: 0; margin: 0 3px 0 0 }
