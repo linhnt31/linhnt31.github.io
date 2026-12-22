@@ -79,6 +79,7 @@ sub, sup { line-height: 0 }
 .button { display: inline-flex; align-items: center; gap: 9px; height: 44px; padding: 0 17px; border: 1px solid var(--rule-strong); border-radius: 9px; font-size: 15px; font-weight: 600; transition: background .2s, border-color .2s, color .2s }
 .button:hover { background: #f0f0ea; border-color: #b4b5ae }
 .button .diag { width: 14px; height: 14px; margin-left: 2px }
+.button .gh { width: 16px; height: 16px }
 .button.primary { background: var(--ink); border-color: var(--ink); color: white }
 .button.primary:hover { background: var(--strong); border-color: var(--strong) }
 
