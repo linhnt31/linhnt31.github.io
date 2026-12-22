@@ -93,3 +93,27 @@
 .tag-secondment { color: #5d4037; border-color: #bcaaa4; }
 .tag-award      { color: #c62828; border-color: #ef9a9a; }
 .tag-milestone  { color: #455a64; border-color: #b0bec5; }
+
+/* Pill-style links in news items (project page, code, ...) */
+.news-link {
+  display: inline-block;
+  font-size: 0.85em;
+  font-weight: 600;
+  line-height: 1.5;
+  padding: 0.05em 0.6em;
+  margin: 0.15em 0.1em;
+  border: 1px solid #2d84ac;
+  border-radius: 99px;
+  background: #e8f3f8;
+  color: #2d84ac !important;
+  text-decoration: none !important;
+  white-space: nowrap;
+  transition: background 0.2s, color 0.2s;
+
+  i { margin-right: 0.2em; }
+
+  &:hover {
+    background: #2d84ac;
+    color: #fff !important;
+  }
+}
