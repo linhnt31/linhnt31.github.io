@@ -2,8 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>CoCoGen+: Cooperate to Compete | Thanh Linh Nguyen</title>
+  <link rel="canonical" href="https://linhnt31.github.io/publications/cocogen/">
   <meta name="description" content="CoCoGen+ decides how much GenAI synthetic data each organization should generate in coopetitive cross-silo federated learning, and how rivals should compensate one another. IEEE Transactions on Mobile Computing, 2026.">
   <meta property="og:type" content="article">
   <meta property="og:title" content="CoCoGen+: Cooperate to Compete">
@@ -23,9 +24,9 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=Newsreader:opsz,wght@6..72,400..600&display=swap">
-  <link rel="stylesheet" href="assets/cocogen.css?v=2">
-  <script defer src="assets/cocogen.js?v=2"></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Inter:wght@400..700&display=swap">
+  <link rel="stylesheet" href="assets/cocogen.css?v=3">
+  <script defer src="assets/cocogen.js?v=3"></script>
   <!-- Google Analytics, as on the rest of the site -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-V0TBR5PTVH"></script>
   <script>
@@ -38,36 +39,26 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="mast">
-    <div class="wrap bar">
-      <a class="brand" href="/">Thanh Linh Nguyen</a>
-      <nav aria-label="Page sections">
-        <a class="back" href="/publications/"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>Publications</a>
-        <a href="#dilemma">Setting</a>
-        <a href="#method">Method</a>
-        <a href="#results">Results</a>
-        <a href="#citation">Cite</a>
-      </nav>
-    </div>
+  <nav class="dock" aria-label="Page sections">
+    <a href="#dilemma"><b>01</b>Setting</a>
+    <a href="#method"><b>02</b>Method</a>
+    <a href="#results"><b>03</b>Results</a>
+    <a href="#citation"><b>04</b>Cite</a>
+    <span class="meter" aria-hidden="true"></span>
+  </nav>
+
+  <header class="top wrap">
+    <a class="brand" href="/">Thanh Linh Nguyen</a>
+    <a class="back" href="/publications/"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>Publications</a>
   </header>
 
-  <main id="main" class="wrap">
-    <div class="introduction">
-      <div class="identity">
+  <main id="main">
+    <!-- Overview: a bento of tiles -->
+    <section class="hero wrap" id="overview" aria-labelledby="paper-title">
+      <div class="tile t-title">
         <p class="topic">Federated learning · Game theory</p>
-        <h1><span>CoCoGen<b>+</b></span> Cooperate to Compete: Strategic Data Generation and Incentivization Framework for Coopetitive Cross-Silo Federated Learning</h1>
+        <h1 id="paper-title"><span class="mark">CoCoGen<b>+</b></span> Cooperate to Compete: Strategic Data Generation and Incentivization Framework for Coopetitive Cross-Silo Federated Learning</h1>
         <p class="lead">How much synthetic data should an organization generate when the partners it trains with are also its competitors?</p>
-        <p class="definition">In cross-silo federated learning, organizations such as hospitals or banks train one shared model without pooling their data. CoCoGen+ treats each organization’s GenAI <strong>data-generation budget</strong> as a strategic choice. It weighs the learning gain against compute cost and the risk of strengthening rivals.</p>
-        <ol class="author-list" aria-label="Authors">
-          <li><a href="/">Thanh Linh Nguyen</a><sup><a href="#aff-1" title="Trinity College Dublin, The University of Dublin">1</a></sup></li>
-          <li>Nguyen Van Huynh<sup><a href="#aff-2" title="University of Liverpool">2</a></sup></li>
-          <li>Quoc-Viet Pham<sup><a href="#aff-1" title="Trinity College Dublin, The University of Dublin">1</a></sup></li>
-        </ol>
-        <ol class="affiliations" aria-label="Affiliations">
-          <li id="aff-1"><a href="https://www.tcd.ie/">Trinity College Dublin, The University of Dublin</a></li>
-          <li id="aff-2"><a href="https://www.liverpool.ac.uk/">University of Liverpool</a></li>
-        </ol>
-        <p class="venue"><span class="pill">IEEE TMC 2026</span>Accepted in <em>IEEE Transactions on Mobile Computing</em></p>
         <div class="resources">
           <a class="button primary" href="https://ieeexplore.ieee.org/document/11856975"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6m-6 4h6"/></svg>Read paper<svg class="icon diag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
           <a class="button" href="https://arxiv.org/abs/2604.14886">arXiv<svg class="icon diag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
@@ -76,7 +67,23 @@
         </div>
       </div>
 
-      <div class="primer" id="primer" data-step="1">
+      <div class="tile t-def">
+        <p class="tile-label">The idea</p>
+        <p class="definition">In cross-silo federated learning, organizations such as hospitals or banks train one shared model without pooling their data. CoCoGen+ treats each organization’s GenAI <strong>data-generation budget</strong> as a strategic choice. It weighs the learning gain against compute cost and the risk of strengthening rivals.</p>
+      </div>
+
+      <div class="tile t-scene" id="primer" data-step="1">
+        <div class="story" role="group" aria-label="The coopetition dilemma in three steps">
+          <button type="button" class="play" aria-pressed="true" aria-label="Auto-play the steps">
+            <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="3.8" height="14" rx="1"/><rect x="13.7" y="5" width="3.8" height="14" rx="1"/></svg>
+            <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.5 5.6v12.8a1 1 0 0 0 1.53.85l10-6.4a1 1 0 0 0 0-1.7l-10-6.4A1 1 0 0 0 8.5 5.6Z"/></svg>
+          </button>
+          <div class="segs">
+            <button type="button" class="seg" data-step="1" aria-pressed="true" aria-controls="primer"><span class="bar"><i></i></span><span><b>01</b>Train together</span></button>
+            <button type="button" class="seg" data-step="2" aria-pressed="false" aria-controls="primer"><span class="bar"><i></i></span><span><b>02</b>Hold back</span></button>
+            <button type="button" class="seg" data-step="3" aria-pressed="false" aria-controls="primer"><span class="bar"><i></i></span><span><b>03</b>CoCoGen+</span></button>
+          </div>
+        </div>
         <figure>
           <div class="scene-frame">
             <svg class="scene" viewBox="0 0 420 352" role="img" aria-labelledby="scene-title scene-desc">
@@ -149,74 +156,104 @@
             <span><i class="k-pay"></i>Payments</span>
           </figcaption>
         </figure>
-        <div class="steps" role="group" aria-label="The coopetition dilemma in three steps">
-          <button type="button" data-step="1" aria-pressed="true" aria-controls="primer">
-            <span class="num">01</span>
-            <span><strong>Why train together?</strong><span class="more">Each organization keeps its raw data and shares only model updates through a central server. A better global model earns revenue for every organization that uses it. With non-IID data, though, some gain far more than others.</span></span>
-          </button>
-          <button type="button" data-step="2" aria-pressed="false" aria-controls="primer">
-            <span class="num">02</span>
-            <span><strong>Why hold back?</strong><span class="more">The same organizations compete for customers downstream. Anything one adds to training also strengthens its rivals, so every contribution carries a competitive cost on top of its compute cost.</span></span>
-          </button>
-          <button type="button" data-step="3" aria-pressed="false" aria-controls="primer">
-            <span class="num">03</span>
-            <span><strong>What does CoCoGen+ decide?</strong><span class="more">Each round, it sets how many GenAI samples each organization should generate. It also moves payments between rivals in proportion to their local-loss gap. Organizations with lower loss receive, and the payments sum to zero.</span></span>
-          </button>
+        <div class="captions">
+          <div class="cap on" data-step="1"><strong>Why train together?</strong><p>Each organization keeps its raw data and shares only model updates through a central server. A better global model earns revenue for every organization that uses it. With non-IID data, though, some gain far more than others.</p></div>
+          <div class="cap" data-step="2"><strong>Why hold back?</strong><p>The same organizations compete for customers downstream. Anything one adds to training also strengthens its rivals, so every contribution carries a competitive cost on top of its compute cost.</p></div>
+          <div class="cap" data-step="3"><strong>What does CoCoGen+ decide?</strong><p>Each round, it sets how many GenAI samples each organization should generate. It also moves payments between rivals in proportion to their local-loss gap. Organizations with lower loss receive, and the payments sum to zero.</p></div>
         </div>
       </div>
-    </div>
 
-    <section id="dilemma" class="section" aria-labelledby="dilemma-title">
-      <aside>
-        <p class="section-label">The setting</p>
-        <a class="side-link" href="https://ieeexplore.ieee.org/document/11432061">GLOBECOM 2025 version<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-      </aside>
-      <div class="prose">
-        <h2 id="dilemma-title">Why would competitors train one model?</h2>
-        <p>Consider three private healthcare providers building an AI system to detect diabetic retinopathy. Each holds retinal images from a different patient population, and none has enough volume or variety alone. With cross-silo federated learning (CFL), they train one model together while every image stays on site.</p>
-        <p>They also compete for the same patients. A contribution that improves the shared model improves their rivals’ products as well. Because their data is non-IID, the gains from cooperating are uneven too, and an organization that gains little may leave.</p>
-        <p>GenAI can narrow the gaps between local datasets by generating synthetic samples, but generation is expensive. That raises the question this paper answers: <strong>how much synthetic data should each organization generate?</strong></p>
-      </div>
-      <figure class="plate">
-        <a class="zoom frame" href="assets/fig1-setting.webp" data-title="Fig. 1. Coopetitive cross-silo federated learning"><img src="assets/fig1-setting.webp" width="1600" height="1226" loading="lazy" alt="Three organizations exchange model updates with a central CFL server, compete in a shared business market for customers, and each hold non-IID data."></a>
-        <figcaption><strong>Fig. 1.</strong> Organizations cooperate by exchanging model updates to build a shared global model, while competing in downstream markets for market share and revenue. Each holds non-IID local data.</figcaption>
-      </figure>
-      <div class="forces">
-        <article class="force coop">
-          <h3>Cooperation gain</h3>
-          <p>Revenue from lowering the global loss <var>ε</var>. <var>ψ</var><sub>n</sub> is what organization <var>n</var> earns per unit of loss reduction.</p>
-          <span class="formula"><var>r</var><sub>n</sub> = <var>ψ</var><sub>n</sub> [<var>ε</var><sub>0</sub> − <var>ε</var>]</span>
-        </article>
-        <article class="force rival">
-          <h3>Competition loss</h3>
-          <p>Rivals benefit when <var>n</var> lowers its local loss. <var>γ</var><sub>n,n′</sub> ∈ [0, 1] measures how directly two organizations compete.</p>
-          <span class="formula"><var>R</var><sub>n</sub> = Σ<sub>n′≠n</sub> <var>φ</var><sub>n′</sub><var>γ</var><sub>n,n′</sub> [<var>ε</var><sub>n′</sub> − <var>ε</var><sub>n</sub>]</span>
-        </article>
-        <article class="force cost">
-          <h3>Compute cost</h3>
-          <p>Energy to generate each sample and to train on the larger dataset. It rises with the square of processor frequency <var>f</var><sub>n</sub>.</p>
-          <span class="formula"><var>C</var><sub>n</sub> ∝ (<var>η</var><sub>n</sub><var>d</var><sub>n</sub> + <var>μ</var><sub>n</sub><var>d</var><sub>n</sub><sup>gen</sup>) <var>f</var><sub>n</sub><sup>2</sup></span>
-        </article>
-      </div>
-      <div class="prose outcome">
-        <p class="kicker">The paper asks three questions</p>
-        <ol class="questions">
-          <li>How do non-IID data and competition between organizations jointly shape their strategies, the incentive design and overall social welfare?</li>
-          <li>Given those effects, how much synthetic data should each organization generate to improve social welfare?</li>
-          <li>How can payments between rivals offset competitive losses and encourage efficient generation while staying budget-balanced?</li>
+      <div class="tile t-people">
+        <p class="tile-label">Authors</p>
+        <ol class="author-list" aria-label="Authors">
+          <li><a href="/">Thanh Linh Nguyen</a><sup><a href="#aff-1" title="Trinity College Dublin, The University of Dublin">1</a></sup></li>
+          <li>Nguyen Van Huynh<sup><a href="#aff-2" title="University of Liverpool">2</a></sup></li>
+          <li>Quoc-Viet Pham<sup><a href="#aff-1" title="Trinity College Dublin, The University of Dublin">1</a></sup></li>
         </ol>
+        <ol class="affiliations" aria-label="Affiliations">
+          <li id="aff-1"><a href="https://www.tcd.ie/">Trinity College Dublin, The University of Dublin</a></li>
+          <li id="aff-2"><a href="https://www.liverpool.ac.uk/">University of Liverpool</a></li>
+        </ol>
+        <p class="venue"><span class="pill">IEEE TMC 2026</span>Accepted in <em>IEEE Transactions on Mobile Computing</em></p>
+      </div>
+
+    </section>
+
+    <!-- 01 Setting -->
+    <section id="dilemma" class="chapter wrap" aria-labelledby="dilemma-title">
+      <div class="sheet">
+        <header class="ch-head">
+          <span class="ch-num" aria-hidden="true">01</span>
+          <div>
+            <p class="ch-label">The setting</p>
+            <h2 id="dilemma-title">Why would competitors train one model?</h2>
+          </div>
+          <a class="chip-link" href="https://ieeexplore.ieee.org/document/11432061">GLOBECOM 2025 version<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </header>
+
+        <div class="split">
+          <div class="prose">
+            <p>Consider three private healthcare providers building an AI system to detect diabetic retinopathy. Each holds retinal images from a different patient population, and none has enough volume or variety alone. With cross-silo federated learning (CFL), they train one model together while every image stays on site.</p>
+            <p>They also compete for the same patients. A contribution that improves the shared model improves their rivals’ products as well. Because their data is non-IID, the gains from cooperating are uneven too, and an organization that gains little may leave.</p>
+            <p>GenAI can narrow the gaps between local datasets by generating synthetic samples, but generation is expensive. That raises the question this paper answers: <strong>how much synthetic data should each organization generate?</strong></p>
+          </div>
+          <figure class="plate">
+            <a class="zoom frame" href="assets/fig1-setting.webp" data-title="Fig. 1. Coopetitive cross-silo federated learning"><img src="assets/fig1-setting.webp" width="1600" height="1226" loading="lazy" alt="Three organizations exchange model updates with a central CFL server, compete in a shared business market for customers, and each hold non-IID data."></a>
+            <figcaption><strong>Fig. 1.</strong> Organizations cooperate by exchanging model updates to build a shared global model, while competing in downstream markets for market share and revenue. Each holds non-IID local data.</figcaption>
+          </figure>
+        </div>
+
+        <div class="block">
+          <p class="block-label">What each organization weighs</p>
+          <div class="forces">
+            <article class="force coop">
+              <h3>Cooperation gain</h3>
+              <span class="formula"><var>r</var><sub>n</sub> = <var>ψ</var><sub>n</sub> [<var>ε</var><sub>0</sub> − <var>ε</var>]</span>
+              <p>Revenue from lowering the global loss <var>ε</var>. <var>ψ</var><sub>n</sub> is what organization <var>n</var> earns per unit of loss reduction.</p>
+            </article>
+            <span class="op" aria-hidden="true">−</span>
+            <article class="force rival">
+              <h3>Competition loss</h3>
+              <span class="formula"><var>R</var><sub>n</sub> = Σ<sub>n′≠n</sub> <var>φ</var><sub>n′</sub><var>γ</var><sub>n,n′</sub> [<var>ε</var><sub>n′</sub> − <var>ε</var><sub>n</sub>]</span>
+              <p>Rivals benefit when <var>n</var> lowers its local loss. <var>γ</var><sub>n,n′</sub> ∈ [0, 1] measures how directly two organizations compete.</p>
+            </article>
+            <span class="op" aria-hidden="true">−</span>
+            <article class="force cost">
+              <h3>Compute cost</h3>
+              <span class="formula"><var>C</var><sub>n</sub> ∝ (<var>η</var><sub>n</sub><var>d</var><sub>n</sub> + <var>μ</var><sub>n</sub><var>d</var><sub>n</sub><sup>gen</sup>) <var>f</var><sub>n</sub><sup>2</sup></span>
+              <p>Energy to generate each sample and to train on the larger dataset. It rises with the square of processor frequency <var>f</var><sub>n</sub>.</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="block">
+          <p class="block-label">The paper asks three questions</p>
+          <ol class="questions">
+            <li>How do non-IID data and competition between organizations jointly shape their strategies, the incentive design and overall social welfare?</li>
+            <li>Given those effects, how much synthetic data should each organization generate to improve social welfare?</li>
+            <li>How can payments between rivals offset competitive losses and encourage efficient generation while staying budget-balanced?</li>
+          </ol>
+        </div>
       </div>
     </section>
 
-    <section id="method" class="section" aria-labelledby="method-title">
-      <aside>
-        <p class="section-label">Method</p>
-      </aside>
-      <div class="prose">
-        <h2 id="method-title">One game per training round</h2>
-        <p>At the start of every round, each organization <var>n</var> chooses how many synthetic samples to generate, <var>d</var><sub>n</sub><sup>gen</sup>, between 0 and a cap. Its utility for the round adds up four terms:</p>
-        <p class="ledger"><var>U</var><sub>n</sub> = <span class="t coop">cooperation gain</span> + <span class="t pay">payments received</span> − <span class="t rival">competition loss</span> − <span class="t cost">compute cost</span> − <span class="t cost">server fee</span></p>
-        <p>Social welfare is the sum of all utilities. Two constraints apply. Every organization must end the round with non-negative utility (individual rationality). Payments must sum to zero, so the scheme needs no outside funding (budget balance).</p>
+    <!-- 02 Method -->
+    <section id="method" class="chapter wrap" aria-labelledby="method-title">
+      <div class="sheet">
+        <header class="ch-head">
+          <span class="ch-num" aria-hidden="true">02</span>
+          <div>
+            <p class="ch-label">Method</p>
+            <h2 id="method-title">One game per training round</h2>
+          </div>
+        </header>
+
+        <div class="prose">
+          <p>At the start of every round, each organization <var>n</var> chooses how many synthetic samples to generate, <var>d</var><sub>n</sub><sup>gen</sup>, between 0 and a cap. Its utility for the round adds up four terms:</p>
+          <p class="ledger"><var>U</var><sub>n</sub> = <span class="t coop">cooperation gain</span> + <span class="t pay">payments received</span> − <span class="t rival">competition loss</span> − <span class="t cost">compute cost</span> − <span class="t cost">server fee</span></p>
+          <p>Social welfare is the sum of all utilities. Two constraints apply. Every organization must end the round with non-negative utility (individual rationality). Payments must sum to zero, so the scheme needs no outside funding (budget balance).</p>
+        </div>
+
         <div class="terms">
           <div class="term">
             <h4>How much data helps</h4>
@@ -239,6 +276,7 @@
             <p>No organization pays a rival more per unit than it gains from that rival. Above this cap the rational response is to leave. The paper cites Google News, which shut down in Spain in 2014 when mandatory fees exceeded its local benefit.</p>
           </div>
         </div>
+
         <details class="scoring">
           <summary>How is the equilibrium computed?</summary>
           <p><strong>Theorem 1.</strong> Each round is a weighted potential game. When one organization changes its decision, its utility changes by <var>ψ</var><sub>n</sub> times the change in a single potential function Φ = −<var>F</var>, where <var>c</var><sub>n</sub> is the marginal cost of one more sample:</p>
@@ -249,85 +287,100 @@
           <p>The equilibrium is the single root of <var>h</var>(<var>ε̂</var>) = <var>ε</var>(<var>d</var>(<var>ε̂</var>)) − <var>ε̂</var>. Because <var>h</var> is continuous and strictly decreasing, bisection always finds it.</p>
           <p><strong>Algorithm 1</strong> then rounds each amount to whichever of floor and ceiling gives the lower <var>F</var>, and checks that every utility is non-negative. It takes O(N² + NK) operations for K bisection steps.</p>
         </details>
-      </div>
 
-      <div class="walkthrough full">
-        <figure class="architecture">
-          <a class="zoom spot-frame" href="assets/fig2-architecture.webp" data-title="Fig. 2. CoCoGen+ architecture with workflow">
-            <img src="assets/fig2-architecture.webp" width="2000" height="1497" loading="lazy" alt="CoCoGen+ workflow: a central server sends generation guidance and the global model to organizations, which generate synthetic data, train locally, upload updates, and receive or make payments.">
-            <svg class="spot" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-              <defs><mask id="spot-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="white"/><g class="holes" fill="black"></g></mask></defs>
-              <rect class="dim" width="100" height="100" mask="url(#spot-mask)"/>
-              <g class="rings"></g>
-            </svg>
-          </a>
-          <figcaption><span><strong>Fig. 2.</strong> CoCoGen+ architecture with workflow. <span class="step-now"></span></span><span class="zoom-hint"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>Select to enlarge</span></figcaption>
-        </figure>
-        <ol class="method-steps">
-          <li class="method-step" data-spot="38.5,10.5,28,19.5">
-            <p class="label">Fig. 2 · step 0</p>
-            <h3>Compute the guidance</h3>
-            <p>Organizations share high-level information they approve, such as their data distribution and compute capacity. The server solves the round’s game and sends each organization its generation target.</p>
-          </li>
-          <li class="method-step" data-spot="0,73.5,100,26.5">
-            <p class="label">Fig. 2 · step 1</p>
-            <h3>Generate synthetic data</h3>
-            <p>Each organization generates its target number of samples with its own GenAI model, split equally across classes. The bars show label counts before and after.</p>
-            <p>In the experiments, organizations with smaller local datasets generated more.</p>
-          </li>
-          <li class="method-step" data-spot="0,53,100,21;14.5,34,11,16">
-            <p class="label">Fig. 2 · steps 2–3</p>
-            <h3>Train on mixed data</h3>
-            <p>Each organization downloads the global model and runs one local SGD update on its own data plus the synthetic samples.</p>
-          </li>
-          <li class="method-step" data-spot="38.5,10.5,28,19.5;28,29,44,12;9,40,82,14.5">
-            <p class="label">Fig. 2 · steps 4–5</p>
-            <h3>Aggregate</h3>
-            <p>Organizations upload their updates. The server averages them with FedAvg, weighting each by its data size, to produce the next global model.</p>
-          </li>
-          <li class="method-step" data-spot="34,6.5,37,7;40.5,31,8.5,8.5;69,31,8.5,8">
-            <p class="label">Fig. 2 · steps 6–7</p>
-            <h3>Settle payments</h3>
-            <p>The server computes each pairwise transfer from the gap in modeled local loss, the competition intensity and the compensation rate <var>ξ</var>. It collects from organizations with higher loss and pays those with lower loss.</p>
-          </li>
-        </ol>
-      </div>
+        <div class="block">
+          <p class="block-label">One round, step by step</p>
+          <div class="explorer" id="walkthrough">
+            <figure class="ex-figure">
+              <div class="spot-frame">
+                <img src="assets/fig2-architecture.webp" width="2000" height="1497" loading="lazy" alt="CoCoGen+ workflow: a central server sends generation guidance and the global model to organizations, which generate synthetic data, train locally, upload updates, and receive or make payments.">
+                <svg class="spot" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                  <defs><mask id="spot-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="white"/><g class="holes" fill="black"></g></mask></defs>
+                  <rect class="dim" width="100" height="100" mask="url(#spot-mask)"/>
+                  <g class="rings"></g>
+                </svg>
+                <a class="enlarge zoom" href="assets/fig2-architecture.webp" data-title="Fig. 2. CoCoGen+ architecture with workflow"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg><span class="sr">Enlarge Fig. 2</span></a>
+              </div>
+              <figcaption><strong>Fig. 2.</strong> CoCoGen+ architecture with workflow.</figcaption>
+            </figure>
 
-      <div class="prose after">
-        <h3 id="learning-curve">How much does one more sample help?</h3>
-        <p>To fit the learning curve, the authors trained each model on growing amounts of data under three levels of label skew. Loss falls steeply at first and then levels off. Each extra sample adds less, while costing the same to generate and train on. Smaller <var>α</var><sub>D</sub> means stronger skew.</p>
-        <div class="compare" data-tabs>
-          <div class="options" role="tablist" aria-label="Dataset for Fig. 3">
-            <button type="button" role="tab" id="f3-a-tab" aria-controls="f3-a" aria-selected="true">Fashion-MNIST</button>
-            <button type="button" role="tab" id="f3-b-tab" aria-controls="f3-b" aria-selected="false">CIFAR-10</button>
-            <button type="button" role="tab" id="f3-c-tab" aria-controls="f3-c" aria-selected="false">CIFAR-100</button>
+            <div class="ex-track" role="tablist" aria-label="Steps in Fig. 2">
+              <button type="button" role="tab" id="ms-0-tab" aria-controls="ms-0" aria-selected="true"><span class="dot">0</span><span class="t-name">Compute the guidance</span></button>
+              <button type="button" role="tab" id="ms-1-tab" aria-controls="ms-1" aria-selected="false"><span class="dot">1</span><span class="t-name">Generate synthetic data</span></button>
+              <button type="button" role="tab" id="ms-2-tab" aria-controls="ms-2" aria-selected="false"><span class="dot">2–3</span><span class="t-name">Train on mixed data</span></button>
+              <button type="button" role="tab" id="ms-3-tab" aria-controls="ms-3" aria-selected="false"><span class="dot">4–5</span><span class="t-name">Aggregate</span></button>
+              <button type="button" role="tab" id="ms-4-tab" aria-controls="ms-4" aria-selected="false"><span class="dot">6–7</span><span class="t-name">Settle payments</span></button>
+            </div>
+
+            <div class="ex-side">
+              <div class="ex-panel" role="tabpanel" id="ms-0" aria-labelledby="ms-0-tab" data-spot="38.5,10.5,28,19.5">
+                <p class="label">Fig. 2 · step 0</p>
+                <h3>Compute the guidance</h3>
+                <p>Organizations share high-level information they approve, such as their data distribution and compute capacity. The server solves the round’s game and sends each organization its generation target.</p>
+              </div>
+              <div class="ex-panel" role="tabpanel" id="ms-1" aria-labelledby="ms-1-tab" data-spot="0,73.5,100,26.5">
+                <p class="label">Fig. 2 · step 1</p>
+                <h3>Generate synthetic data</h3>
+                <p>Each organization generates its target number of samples with its own GenAI model, split equally across classes. The bars show label counts before and after.</p>
+                <p>In the experiments, organizations with smaller local datasets generated more.</p>
+              </div>
+              <div class="ex-panel" role="tabpanel" id="ms-2" aria-labelledby="ms-2-tab" data-spot="0,53,100,21;14.5,34,11,16">
+                <p class="label">Fig. 2 · steps 2–3</p>
+                <h3>Train on mixed data</h3>
+                <p>Each organization downloads the global model and runs one local SGD update on its own data plus the synthetic samples.</p>
+              </div>
+              <div class="ex-panel" role="tabpanel" id="ms-3" aria-labelledby="ms-3-tab" data-spot="38.5,10.5,28,19.5;28,29,44,12;9,40,82,14.5">
+                <p class="label">Fig. 2 · steps 4–5</p>
+                <h3>Aggregate</h3>
+                <p>Organizations upload their updates. The server averages them with FedAvg, weighting each by its data size, to produce the next global model.</p>
+              </div>
+              <div class="ex-panel" role="tabpanel" id="ms-4" aria-labelledby="ms-4-tab" data-spot="34,6.5,37,7;40.5,31,8.5,8.5;69,31,8.5,8">
+                <p class="label">Fig. 2 · steps 6–7</p>
+                <h3>Settle payments</h3>
+                <p>The server computes each pairwise transfer from the gap in modeled local loss, the competition intensity and the compensation rate <var>ξ</var>. It collects from organizations with higher loss and pays those with lower loss.</p>
+              </div>
+              <div class="ex-nav">
+                <span class="count" aria-live="polite">Step 1 of 5</span>
+                <button type="button" class="round-btn prev" aria-label="Previous step"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg></button>
+                <button type="button" class="round-btn next" aria-label="Next step"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+              </div>
+            </div>
           </div>
-          <div class="panel" role="tabpanel" id="f3-a" aria-labelledby="f3-a-tab"><figure class="plate narrow"><a class="zoom frame" href="assets/fig3-fmnist.webp" data-title="Fig. 3(a). Fashion-MNIST with MobileNetV3-small"><img src="assets/fig3-fmnist.webp" width="1100" height="914" loading="lazy" alt="Local learning error against training samples on Fashion-MNIST with MobileNetV3-small. Fitted alpha, beta, delta: 3.357, 0.1, 0.699 for alpha_D 0.1; 3.178, 0.1, 0.809 for 0.5; 3.104, 0.103, 0.776 for 0.9."></a></figure></div>
-          <div class="panel" role="tabpanel" id="f3-b" aria-labelledby="f3-b-tab"><figure class="plate narrow"><a class="zoom frame" href="assets/fig3-cifar10.webp" data-title="Fig. 3(b). CIFAR-10 with MobileNetV2"><img src="assets/fig3-cifar10.webp" width="1100" height="911" loading="lazy" alt="Local learning error against training samples on CIFAR-10 with MobileNetV2. Fitted alpha, beta, delta: 3.423, 0.1, 0.804 for alpha_D 0.1; 3.066, 0.117, 0.721 for 0.5; 2.750, 0.145, 0.414 for 0.9."></a></figure></div>
-          <div class="panel" role="tabpanel" id="f3-c" aria-labelledby="f3-c-tab"><figure class="plate narrow"><a class="zoom frame" href="assets/fig3-cifar100.webp" data-title="Fig. 3(c). CIFAR-100 with ResNet-34"><img src="assets/fig3-cifar100.webp" width="1100" height="914" loading="lazy" alt="Local learning error against training samples on CIFAR-100 with ResNet-34. Fitted alpha, beta, delta: 6.913, 0.1, 1.705 for alpha_D 0.1; 5, 0.172, 0.177 for 0.5; 4.866, 0.195, 0 for 0.9."></a></figure></div>
         </div>
-        <p class="note"><strong>Fig. 3.</strong> Local loss <var>ε</var><sub>n</sub> against the number of training samples, measured (lines) and fitted (markers) for <var>α</var><sub>D</sub> = 0.1, 0.5 and 0.9. The inset lists the fitted <var>α</var>, <var>β</var> and <var>δ</var>.</p>
+
+        <div class="split curve block">
+          <div class="prose">
+            <h3 id="learning-curve">How much does one more sample help?</h3>
+            <p>To fit the learning curve, the authors trained each model on growing amounts of data under three levels of label skew. Loss falls steeply at first and then levels off. Each extra sample adds less, while costing the same to generate and train on. Smaller <var>α</var><sub>D</sub> means stronger skew.</p>
+            <p class="note"><strong>Fig. 3.</strong> Local loss <var>ε</var><sub>n</sub> against the number of training samples, measured (lines) and fitted (markers) for <var>α</var><sub>D</sub> = 0.1, 0.5 and 0.9. The inset lists the fitted <var>α</var>, <var>β</var> and <var>δ</var>.</p>
+          </div>
+          <div class="compare" data-tabs>
+            <div class="options" role="tablist" aria-label="Dataset for Fig. 3">
+              <button type="button" role="tab" id="f3-a-tab" aria-controls="f3-a" aria-selected="true">Fashion-MNIST</button>
+              <button type="button" role="tab" id="f3-b-tab" aria-controls="f3-b" aria-selected="false">CIFAR-10</button>
+              <button type="button" role="tab" id="f3-c-tab" aria-controls="f3-c" aria-selected="false">CIFAR-100</button>
+            </div>
+            <div class="panel" role="tabpanel" id="f3-a" aria-labelledby="f3-a-tab"><figure class="plate"><a class="zoom frame" href="assets/fig3-fmnist.webp" data-title="Fig. 3(a). Fashion-MNIST with MobileNetV3-small"><img src="assets/fig3-fmnist.webp" width="1100" height="914" loading="lazy" alt="Local learning error against training samples on Fashion-MNIST with MobileNetV3-small. Fitted alpha, beta, delta: 3.357, 0.1, 0.699 for alpha_D 0.1; 3.178, 0.1, 0.809 for 0.5; 3.104, 0.103, 0.776 for 0.9."></a></figure></div>
+            <div class="panel" role="tabpanel" id="f3-b" aria-labelledby="f3-b-tab"><figure class="plate"><a class="zoom frame" href="assets/fig3-cifar10.webp" data-title="Fig. 3(b). CIFAR-10 with MobileNetV2"><img src="assets/fig3-cifar10.webp" width="1100" height="911" loading="lazy" alt="Local learning error against training samples on CIFAR-10 with MobileNetV2. Fitted alpha, beta, delta: 3.423, 0.1, 0.804 for alpha_D 0.1; 3.066, 0.117, 0.721 for 0.5; 2.750, 0.145, 0.414 for 0.9."></a></figure></div>
+            <div class="panel" role="tabpanel" id="f3-c" aria-labelledby="f3-c-tab"><figure class="plate"><a class="zoom frame" href="assets/fig3-cifar100.webp" data-title="Fig. 3(c). CIFAR-100 with ResNet-34"><img src="assets/fig3-cifar100.webp" width="1100" height="914" loading="lazy" alt="Local learning error against training samples on CIFAR-100 with ResNet-34. Fitted alpha, beta, delta: 6.913, 0.1, 1.705 for alpha_D 0.1; 5, 0.172, 0.177 for 0.5; 4.866, 0.195, 0 for 0.9."></a></figure></div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section id="results" class="section sticky-aside" aria-label="Results">
-      <aside>
-        <p class="section-label">Results</p>
-        <nav class="chapters" aria-label="Results in this paper">
-          <a href="#baselines">Against baselines</a>
-          <a href="#competition">Competition</a>
-          <a href="#heterogeneity">Data skew</a>
-          <a href="#compensation">Compensation</a>
-          <a href="#runtime">Runtime</a>
-        </nav>
-        <a class="side-link" href="https://arxiv.org/abs/2604.14886">Full evaluation<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-      </aside>
+    <!-- 03 Results: one card per finding, each opening its evidence -->
+    <section id="results" class="chapter wrap" aria-labelledby="results-title">
+      <div class="sheet">
+        <header class="ch-head">
+          <span class="ch-num" aria-hidden="true">03</span>
+          <div>
+            <p class="ch-label">Results</p>
+            <h2 id="results-title">What did the experiments show?</h2>
+          </div>
+          <a class="chip-link" href="https://arxiv.org/abs/2604.14886">Full evaluation<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </header>
 
-      <div class="prose">
-        <h2 id="baselines">Does choosing the amount beat fixed rules?</h2>
-        <p>The experiments simulate ten organizations on three tasks of increasing difficulty. They report the gain in social welfare over vanilla CFL, which uses no synthetic data and has no competition.</p>
-        <p>Generating the maximum lowered welfare in every setting, by 671 to 2,019 units. CoCoGen+ had the highest mean gain of every method that faces competition. Only WCO scored higher, and it assumes competition away.</p>
-        <details class="extra">
+        <details class="extra setup-bar">
           <summary>Experimental setup</summary>
           <dl class="setup">
             <dt>Organizations</dt><dd>10, each holding 50 to 150 local samples</dd>
@@ -339,182 +392,239 @@
             <dt>Runs</dt><dd>30 random seeds; Flower framework on 4 NVIDIA L40 GPUs</dd>
           </dl>
         </details>
-        <div class="compare" data-tabs>
-          <div class="options" role="tablist" aria-label="Dataset for Table IV">
-            <button type="button" role="tab" id="t4-a-tab" aria-controls="t4-a" aria-selected="true">Fashion-MNIST</button>
-            <button type="button" role="tab" id="t4-b-tab" aria-controls="t4-b" aria-selected="false">CIFAR-10</button>
-            <button type="button" role="tab" id="t4-c-tab" aria-controls="t4-c" aria-selected="false">CIFAR-100</button>
-          </div>
-          <div class="panel" role="tabpanel" id="t4-a" aria-labelledby="t4-a-tab">
-            <div class="table-wrap">
-              <table>
-                <caption>Table IV. Fashion-MNIST, MobileNetV3-small: welfare gain over vanilla CFL ↑</caption>
-                <thead><tr><th scope="col">Setting</th><th scope="col">WPR</th><th scope="col" class="ref">WCO</th><th scope="col">WDG</th><th scope="col">RaDG</th><th scope="col">MaDG</th><th scope="col">Fixed-half</th><th scope="col" class="mark">CoCoGen+</th></tr></thead>
-                <tbody>
-                  <tr class="group"><th colspan="8" scope="colgroup">Competition <var>γ̄</var>, with <var>α</var><sub>D</sub> = 0.5</th></tr>
-                  <tr><th scope="row"><var>γ̄</var> = 0.1</th><td>48.91<span class="sd">±14.54</span></td><td class="ref">55.06<span class="sd">±15.05</span></td><td>−0.01<span class="sd">±0.02</span></td><td>−814.95<span class="sd">±63.73</span></td><td>−1990.88<span class="sd">±123.14</span></td><td>−791.66<span class="sd">±63.66</span></td><td class="mark">50.79<span class="sd">±14.67</span></td></tr>
-                  <tr><th scope="row"><var>γ̄</var> = 0.5</th><td>24.74<span class="sd">±11.53</span></td><td class="ref">55.06<span class="sd">±15.05</span></td><td>−0.03<span class="sd">±0.11</span></td><td>−814.95<span class="sd">±63.73</span></td><td>−1990.88<span class="sd">±123.14</span></td><td>−791.66<span class="sd">±63.66</span></td><td class="mark">33.42<span class="sd">±12.93</span></td></tr>
-                  <tr><th scope="row"><var>γ̄</var> = 0.9</th><td>7.08<span class="sd">±5.29</span></td><td class="ref">55.06<span class="sd">±15.05</span></td><td>−0.05<span class="sd">±0.18</span></td><td>−814.95<span class="sd">±63.73</span></td><td>−1990.88<span class="sd">±123.14</span></td><td>−791.66<span class="sd">±63.66</span></td><td class="mark">17.99<span class="sd">±8.64</span></td></tr>
-                  <tr class="group"><th colspan="8" scope="colgroup">Data skew <var>α</var><sub>D</sub>, with <var>γ̄</var> = 0.5</th></tr>
-                  <tr><th scope="row"><var>α</var><sub>D</sub> = 0.1</th><td>35.42<span class="sd">±14.18</span></td><td class="ref">73.27<span class="sd">±17.36</span></td><td>−0.03<span class="sd">±0.10</span></td><td>−659.52<span class="sd">±65.27</span></td><td>−1793.65<span class="sd">±124.51</span></td><td>−625.05<span class="sd">±65.70</span></td><td class="mark">46.53<span class="sd">±15.24</span></td></tr>
-                  <tr><th scope="row"><var>α</var><sub>D</sub> = 0.9</th><td>21.74<span class="sd">±10.53</span></td><td class="ref">49.70<span class="sd">±14.19</span></td><td>−0.03<span class="sd">±0.10</span></td><td>−838.61<span class="sd">±63.51</span></td><td>−2018.81<span class="sd">±122.98</span></td><td>−816.72<span class="sd">±63.35</span></td><td class="mark">29.68<span class="sd">±12.06</span></td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-          <div class="panel" role="tabpanel" id="t4-b" aria-labelledby="t4-b-tab">
-            <div class="table-wrap">
-              <table>
-                <caption>Table IV. CIFAR-10, MobileNetV2: welfare gain over vanilla CFL ↑</caption>
-                <thead><tr><th scope="col">Setting</th><th scope="col">WPR</th><th scope="col" class="ref">WCO</th><th scope="col">WDG</th><th scope="col">RaDG</th><th scope="col">MaDG</th><th scope="col">Fixed-half</th><th scope="col" class="mark">CoCoGen+</th></tr></thead>
-                <tbody>
-                  <tr class="group"><th colspan="8" scope="colgroup">Competition <var>γ̄</var>, with <var>α</var><sub>D</sub> = 0.5</th></tr>
-                  <tr><th scope="row"><var>γ̄</var> = 0.1</th><td>78.66<span class="sd">±18.89</span></td><td class="ref">87.01<span class="sd">±19.18</span></td><td>−0.01<span class="sd">±0.02</span></td><td>−639.78<span class="sd">±65.64</span></td><td>−1774.93<span class="sd">±124.66</span></td><td>−604.95<span class="sd">±66.17</span></td><td class="mark">81.24<span class="sd">±18.93</span></td></tr>
-                  <tr><th scope="row"><var>γ̄</var> = 0.5</th><td>43.11<span class="sd">±16.17</span></td><td class="ref">87.01<span class="sd">±19.18</span></td><td>−0.03<span class="sd">±0.12</span></td><td>−639.78<span class="sd">±65.64</span></td><td>−1774.93<span class="sd">±124.66</span></td><td>−604.95<span class="sd">±66.17</span></td><td class="mark">56.43<span class="sd">±17.25</span></td></tr>
-                  <tr><th scope="row"><var>γ̄</var> = 0.9</th><td>14.09<span class="sd">±8.48</span></td><td class="ref">87.01<span class="sd">±19.18</span></td><td>−0.05<span class="sd">±0.19</span></td><td>−639.78<span class="sd">±65.64</span></td><td>−1774.93<span class="sd">±124.66</span></td><td>−604.95<span class="sd">±66.17</span></td><td class="mark">32.61<span class="sd">±12.97</span></td></tr>
-                  <tr class="group"><th colspan="8" scope="colgroup">Data skew <var>α</var><sub>D</sub>, with <var>γ̄</var> = 0.5</th></tr>
-                  <tr><th scope="row"><var>α</var><sub>D</sub> = 0.1</th><td>58.14<span class="sd">±19.10</span></td><td class="ref">107.09<span class="sd">±21.47</span></td><td>−0.03<span class="sd">±0.12</span></td><td>−570.25<span class="sd">±66.65</span></td><td>−1691.28<span class="sd">±125.39</span></td><td>−531.31<span class="sd">±67.44</span></td><td class="mark">73.75<span class="sd">±20.05</span></td></tr>
-                  <tr><th scope="row"><var>α</var><sub>D</sub> = 0.9</th><td>37.63<span class="sd">±14.94</span></td><td class="ref">77.86<span class="sd">±18.11</span></td><td>−0.03<span class="sd">±0.11</span></td><td>−689.61<span class="sd">±65.04</span></td><td>−1837.19<span class="sd">±124.18</span></td><td>−658.11<span class="sd">±65.41</span></td><td class="mark">49.64<span class="sd">±16.05</span></td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-          <div class="panel" role="tabpanel" id="t4-c" aria-labelledby="t4-c-tab">
-            <div class="table-wrap">
-              <table>
-                <caption>Table IV. CIFAR-100, ResNet-34: welfare gain over vanilla CFL ↑</caption>
-                <thead><tr><th scope="col">Setting</th><th scope="col">WPR</th><th scope="col" class="ref">WCO</th><th scope="col">WDG</th><th scope="col">RaDG</th><th scope="col">MaDG</th><th scope="col">Fixed-half</th><th scope="col" class="mark">CoCoGen+</th></tr></thead>
-                <tbody>
-                  <tr class="group"><th colspan="8" scope="colgroup">Competition <var>γ̄</var>, with <var>α</var><sub>D</sub> = 0.5</th></tr>
-                  <tr><th scope="row"><var>γ̄</var> = 0.1</th><td>399.42<span class="sd">±50.21</span></td><td class="ref">413.43<span class="sd">±50.07</span></td><td>−0.01<span class="sd">±0.04</span></td><td>−51.53<span class="sd">±82.16</span></td><td>−1127.34<span class="sd">±134.67</span></td><td>7.75<span class="sd">±84.64</span></td><td class="mark">403.78<span class="sd">±50.08</span></td></tr>
-                  <tr><th scope="row"><var>γ̄</var> = 0.5</th><td>330.11<span class="sd">±52.49</span></td><td class="ref">413.43<span class="sd">±50.07</span></td><td>−0.06<span class="sd">±0.22</span></td><td>−51.53<span class="sd">±82.16</span></td><td>−1127.34<span class="sd">±134.67</span></td><td>7.75<span class="sd">±84.64</span></td><td class="mark">359.27<span class="sd">±50.75</span></td></tr>
-                  <tr><th scope="row"><var>γ̄</var> = 0.9</th><td>237.84<span class="sd">±48.81</span></td><td class="ref">413.43<span class="sd">±50.07</span></td><td>−0.10<span class="sd">±0.37</span></td><td>−51.53<span class="sd">±82.16</span></td><td>−1127.34<span class="sd">±134.67</span></td><td>7.75<span class="sd">±84.64</span></td><td class="mark">305.67<span class="sd">±49.28</span></td></tr>
-                  <tr class="group"><th colspan="8" scope="colgroup">Data skew <var>α</var><sub>D</sub>, with <var>γ̄</var> = 0.5</th></tr>
-                  <tr><th scope="row"><var>α</var><sub>D</sub> = 0.1</th><td>476.44<span class="sd">±63.75</span></td><td class="ref">574.73<span class="sd">±61.36</span></td><td>−0.06<span class="sd">±0.24</span></td><td>327.52<span class="sd">±93.44</span></td><td>−671.10<span class="sd">±143.28</span></td><td>408.51<span class="sd">±96.42</span></td><td class="mark">510.25<span class="sd">±61.96</span></td></tr>
-                  <tr><th scope="row"><var>α</var><sub>D</sub> = 0.9</th><td>278.91<span class="sd">±48.00</span></td><td class="ref">357.17<span class="sd">±45.71</span></td><td>−0.05<span class="sd">±0.22</span></td><td>−176.95<span class="sd">±78.47</span></td><td>−1274.49<span class="sd">±132.09</span></td><td>−124.45<span class="sd">±80.72</span></td><td class="mark">306.41<span class="sd">±46.41</span></td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-        <p class="note">Mean ± standard deviation of the welfare gain over vanilla CFL across 30 seeds, with <var>ξ</var> = 90. WPR turns payments off (<var>ξ</var> = 0). WCO removes competition and serves as an idealized reference. WDG generates no data. RaDG generates a random amount, MaDG the 24,000-sample cap and Fixed-half 12,000. Competition values are scaled by 2 × 10⁻³.</p>
 
-        <h3 id="competition">What does competition cost?</h3>
-        <p>Raising average competition intensity from 0.1 to 0.9 cut CoCoGen+’s welfare gain by 64.58% on Fashion-MNIST, 59.86% on CIFAR-10 and 24.30% on CIFAR-100. Stronger rivalry raises residual competition <var>θ</var><sub>n</sub>, which weakens the incentive to generate.</p>
-        <p>Without payments, the gain fell faster. CoCoGen+’s lead over WPR therefore grew with competition. On CIFAR-100 it rose from 4.36 to 67.83.</p>
-        <div class="chart-card">
-          <ul class="legend" aria-label="Legend">
-            <li><i class="key s1"></i>CoCoGen+</li>
-            <li><i class="key s2"></i>WPR <span>(no payments)</span></li>
-            <li><i class="key ref"></i>WCO <span>(no competition)</span></li>
-          </ul>
-          <div class="minis chart" id="chart-competition" role="group" aria-label="Welfare gain over vanilla CFL against competition intensity, one panel per dataset"></div>
-          <p class="axis-title">Average competition intensity <var>γ̄</var> (× 2 × 10⁻³), with <var>α</var><sub>D</sub> = 0.5</p>
-          <noscript><p class="note">This chart needs JavaScript. Its values are in Table IV above.</p></noscript>
+        <div class="findings" role="tablist" aria-label="Findings">
+          <button type="button" role="tab" class="finding f-coop" id="fd-1-tab" aria-controls="fd-1" aria-selected="true">
+            <span class="f-i">01</span><span class="f-metric">1st of 6</span><span class="f-name">Against baselines</span><span class="f-note">mean welfare gain among methods that face competition</span>
+          </button>
+          <button type="button" role="tab" class="finding f-rival" id="fd-2-tab" aria-controls="fd-2" aria-selected="false">
+            <span class="f-i">02</span><span class="f-metric">−64.6%</span><span class="f-name">Competition</span><span class="f-note">gain when competition rises from 0.1 to 0.9 (Fashion-MNIST)</span>
+          </button>
+          <button type="button" role="tab" class="finding f-ink" id="fd-3-tab" aria-controls="fd-3" aria-selected="false">
+            <span class="f-i">03</span><span class="f-metric">+66.5%</span><span class="f-name">Data skew</span><span class="f-note">gain over vanilla CFL with stronger skew (CIFAR-100)</span>
+          </button>
+          <button type="button" role="tab" class="finding f-coin" id="fd-4-tab" aria-controls="fd-4" aria-selected="false">
+            <span class="f-i">04</span><span class="f-metric">−66%</span><span class="f-name">Compensation</span><span class="f-note">residual competition <var>θ</var> as <var>ξ</var> rises from 10 to 200</span>
+          </button>
+          <button type="button" role="tab" class="finding f-ink" id="fd-5-tab" aria-controls="fd-5" aria-selected="false">
+            <span class="f-i">05</span><span class="f-metric">1.5 ms</span><span class="f-name">Runtime</span><span class="f-note">to solve one round for ten organizations</span>
+          </button>
         </div>
-        <p class="note">Welfare gain over vanilla CFL. Each panel has its own scale. Values are the Table IV means; hover or focus a panel for standard deviations.</p>
 
-        <h3 id="heterogeneity">What happens when data is more skewed?</h3>
-        <p>With stronger label skew, organizations generated more synthetic data, yet social welfare fell (Fig. 4). Extra samples cost as much to generate and train on but help less, so they only partly offset the higher local loss.</p>
-        <p>The gain over vanilla CFL rose anyway, because vanilla CFL lost even more. From <var>α</var><sub>D</sub> = 0.9 to 0.1, CoCoGen+’s mean gain grew by 56.77% on Fashion-MNIST, 48.57% on CIFAR-10 and 66.53% on CIFAR-100.</p>
-        <p>Random and half-cap generation lowered welfare in most settings. The clear exception was the hardest case, CIFAR-100 with <var>α</var><sub>D</sub> = 0.1, where they gained 327.52 and 408.51. CoCoGen+ gained 510.25 there, 55.79% and 24.91% more.</p>
-        <div class="compare" data-tabs>
-          <div class="options" role="tablist" aria-label="Dataset for Fig. 4">
-            <button type="button" role="tab" id="f4-a-tab" aria-controls="f4-a" aria-selected="true">Fashion-MNIST</button>
-            <button type="button" role="tab" id="f4-b-tab" aria-controls="f4-b" aria-selected="false">CIFAR-10</button>
-            <button type="button" role="tab" id="f4-c-tab" aria-controls="f4-c" aria-selected="false">CIFAR-100</button>
+        <div class="fpanel" role="tabpanel" id="fd-1" aria-labelledby="fd-1-tab">
+          <p class="fp-count">Finding 1 of 5</p>
+          <h3 id="baselines">Does choosing the amount beat fixed rules?</h3>
+          <div class="prose">
+            <p>The experiments simulate ten organizations on three tasks of increasing difficulty. They report the gain in social welfare over vanilla CFL, which uses no synthetic data and has no competition.</p>
+            <p>Generating the maximum lowered welfare in every setting, by 671 to 2,019 units. CoCoGen+ had the highest mean gain of every method that faces competition. Only WCO scored higher, and it assumes competition away.</p>
           </div>
-          <div class="panel" role="tabpanel" id="f4-a" aria-labelledby="f4-a-tab"><figure class="plate"><a class="zoom frame" href="assets/fig4-fmnist.webp" data-title="Fig. 4(a). Fashion-MNIST with MobileNetV3-small"><img src="assets/fig4-fmnist.webp" width="1600" height="641" loading="lazy" alt="Heatmaps for Fashion-MNIST: average generated samples per organization and social welfare across competition intensity and heterogeneity level."></a></figure></div>
-          <div class="panel" role="tabpanel" id="f4-b" aria-labelledby="f4-b-tab"><figure class="plate"><a class="zoom frame" href="assets/fig4-cifar10.webp" data-title="Fig. 4(b). CIFAR-10 with MobileNetV2"><img src="assets/fig4-cifar10.webp" width="1600" height="641" loading="lazy" alt="Heatmaps for CIFAR-10: average generated samples per organization, from 16.00 to 72.80, and social welfare, from about 7320 to 7660, across competition intensity and heterogeneity level."></a></figure></div>
-          <div class="panel" role="tabpanel" id="f4-c" aria-labelledby="f4-c-tab"><figure class="plate"><a class="zoom frame" href="assets/fig4-cifar100.webp" data-title="Fig. 4(c). CIFAR-100 with ResNet-34"><img src="assets/fig4-cifar100.webp" width="1600" height="641" loading="lazy" alt="Heatmaps for CIFAR-100: average generated samples per organization and social welfare across competition intensity and heterogeneity level."></a></figure></div>
+          <div class="compare" data-tabs>
+            <div class="options" role="tablist" aria-label="Dataset for Table IV">
+              <button type="button" role="tab" id="t4-a-tab" aria-controls="t4-a" aria-selected="true">Fashion-MNIST</button>
+              <button type="button" role="tab" id="t4-b-tab" aria-controls="t4-b" aria-selected="false">CIFAR-10</button>
+              <button type="button" role="tab" id="t4-c-tab" aria-controls="t4-c" aria-selected="false">CIFAR-100</button>
+            </div>
+            <div class="panel" role="tabpanel" id="t4-a" aria-labelledby="t4-a-tab">
+              <p class="caption-out">Table IV. Fashion-MNIST, MobileNetV3-small: welfare gain over vanilla CFL ↑</p>
+              <div class="table-wrap">
+                <table class="wide">
+                  <caption class="sr">Table IV. Fashion-MNIST, MobileNetV3-small: welfare gain over vanilla CFL ↑</caption>
+                  <thead><tr><th scope="col">Setting</th><th scope="col">WPR</th><th scope="col" class="ref">WCO</th><th scope="col">WDG</th><th scope="col">RaDG</th><th scope="col">MaDG</th><th scope="col">Fixed-half</th><th scope="col" class="mark">CoCoGen+</th></tr></thead>
+                  <tbody>
+                    <tr class="group"><th colspan="8" scope="colgroup">Competition <var>γ̄</var>, with <var>α</var><sub>D</sub> = 0.5</th></tr>
+                    <tr><th scope="row"><var>γ̄</var> = 0.1</th><td>48.91<span class="sd">±14.54</span></td><td class="ref">55.06<span class="sd">±15.05</span></td><td>−0.01<span class="sd">±0.02</span></td><td>−814.95<span class="sd">±63.73</span></td><td>−1990.88<span class="sd">±123.14</span></td><td>−791.66<span class="sd">±63.66</span></td><td class="mark">50.79<span class="sd">±14.67</span></td></tr>
+                    <tr><th scope="row"><var>γ̄</var> = 0.5</th><td>24.74<span class="sd">±11.53</span></td><td class="ref">55.06<span class="sd">±15.05</span></td><td>−0.03<span class="sd">±0.11</span></td><td>−814.95<span class="sd">±63.73</span></td><td>−1990.88<span class="sd">±123.14</span></td><td>−791.66<span class="sd">±63.66</span></td><td class="mark">33.42<span class="sd">±12.93</span></td></tr>
+                    <tr><th scope="row"><var>γ̄</var> = 0.9</th><td>7.08<span class="sd">±5.29</span></td><td class="ref">55.06<span class="sd">±15.05</span></td><td>−0.05<span class="sd">±0.18</span></td><td>−814.95<span class="sd">±63.73</span></td><td>−1990.88<span class="sd">±123.14</span></td><td>−791.66<span class="sd">±63.66</span></td><td class="mark">17.99<span class="sd">±8.64</span></td></tr>
+                    <tr class="group"><th colspan="8" scope="colgroup">Data skew <var>α</var><sub>D</sub>, with <var>γ̄</var> = 0.5</th></tr>
+                    <tr><th scope="row"><var>α</var><sub>D</sub> = 0.1</th><td>35.42<span class="sd">±14.18</span></td><td class="ref">73.27<span class="sd">±17.36</span></td><td>−0.03<span class="sd">±0.10</span></td><td>−659.52<span class="sd">±65.27</span></td><td>−1793.65<span class="sd">±124.51</span></td><td>−625.05<span class="sd">±65.70</span></td><td class="mark">46.53<span class="sd">±15.24</span></td></tr>
+                    <tr><th scope="row"><var>α</var><sub>D</sub> = 0.9</th><td>21.74<span class="sd">±10.53</span></td><td class="ref">49.70<span class="sd">±14.19</span></td><td>−0.03<span class="sd">±0.10</span></td><td>−838.61<span class="sd">±63.51</span></td><td>−2018.81<span class="sd">±122.98</span></td><td>−816.72<span class="sd">±63.35</span></td><td class="mark">29.68<span class="sd">±12.06</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="panel" role="tabpanel" id="t4-b" aria-labelledby="t4-b-tab">
+              <p class="caption-out">Table IV. CIFAR-10, MobileNetV2: welfare gain over vanilla CFL ↑</p>
+              <div class="table-wrap">
+                <table class="wide">
+                  <caption class="sr">Table IV. CIFAR-10, MobileNetV2: welfare gain over vanilla CFL ↑</caption>
+                  <thead><tr><th scope="col">Setting</th><th scope="col">WPR</th><th scope="col" class="ref">WCO</th><th scope="col">WDG</th><th scope="col">RaDG</th><th scope="col">MaDG</th><th scope="col">Fixed-half</th><th scope="col" class="mark">CoCoGen+</th></tr></thead>
+                  <tbody>
+                    <tr class="group"><th colspan="8" scope="colgroup">Competition <var>γ̄</var>, with <var>α</var><sub>D</sub> = 0.5</th></tr>
+                    <tr><th scope="row"><var>γ̄</var> = 0.1</th><td>78.66<span class="sd">±18.89</span></td><td class="ref">87.01<span class="sd">±19.18</span></td><td>−0.01<span class="sd">±0.02</span></td><td>−639.78<span class="sd">±65.64</span></td><td>−1774.93<span class="sd">±124.66</span></td><td>−604.95<span class="sd">±66.17</span></td><td class="mark">81.24<span class="sd">±18.93</span></td></tr>
+                    <tr><th scope="row"><var>γ̄</var> = 0.5</th><td>43.11<span class="sd">±16.17</span></td><td class="ref">87.01<span class="sd">±19.18</span></td><td>−0.03<span class="sd">±0.12</span></td><td>−639.78<span class="sd">±65.64</span></td><td>−1774.93<span class="sd">±124.66</span></td><td>−604.95<span class="sd">±66.17</span></td><td class="mark">56.43<span class="sd">±17.25</span></td></tr>
+                    <tr><th scope="row"><var>γ̄</var> = 0.9</th><td>14.09<span class="sd">±8.48</span></td><td class="ref">87.01<span class="sd">±19.18</span></td><td>−0.05<span class="sd">±0.19</span></td><td>−639.78<span class="sd">±65.64</span></td><td>−1774.93<span class="sd">±124.66</span></td><td>−604.95<span class="sd">±66.17</span></td><td class="mark">32.61<span class="sd">±12.97</span></td></tr>
+                    <tr class="group"><th colspan="8" scope="colgroup">Data skew <var>α</var><sub>D</sub>, with <var>γ̄</var> = 0.5</th></tr>
+                    <tr><th scope="row"><var>α</var><sub>D</sub> = 0.1</th><td>58.14<span class="sd">±19.10</span></td><td class="ref">107.09<span class="sd">±21.47</span></td><td>−0.03<span class="sd">±0.12</span></td><td>−570.25<span class="sd">±66.65</span></td><td>−1691.28<span class="sd">±125.39</span></td><td>−531.31<span class="sd">±67.44</span></td><td class="mark">73.75<span class="sd">±20.05</span></td></tr>
+                    <tr><th scope="row"><var>α</var><sub>D</sub> = 0.9</th><td>37.63<span class="sd">±14.94</span></td><td class="ref">77.86<span class="sd">±18.11</span></td><td>−0.03<span class="sd">±0.11</span></td><td>−689.61<span class="sd">±65.04</span></td><td>−1837.19<span class="sd">±124.18</span></td><td>−658.11<span class="sd">±65.41</span></td><td class="mark">49.64<span class="sd">±16.05</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="panel" role="tabpanel" id="t4-c" aria-labelledby="t4-c-tab">
+              <p class="caption-out">Table IV. CIFAR-100, ResNet-34: welfare gain over vanilla CFL ↑</p>
+              <div class="table-wrap">
+                <table class="wide">
+                  <caption class="sr">Table IV. CIFAR-100, ResNet-34: welfare gain over vanilla CFL ↑</caption>
+                  <thead><tr><th scope="col">Setting</th><th scope="col">WPR</th><th scope="col" class="ref">WCO</th><th scope="col">WDG</th><th scope="col">RaDG</th><th scope="col">MaDG</th><th scope="col">Fixed-half</th><th scope="col" class="mark">CoCoGen+</th></tr></thead>
+                  <tbody>
+                    <tr class="group"><th colspan="8" scope="colgroup">Competition <var>γ̄</var>, with <var>α</var><sub>D</sub> = 0.5</th></tr>
+                    <tr><th scope="row"><var>γ̄</var> = 0.1</th><td>399.42<span class="sd">±50.21</span></td><td class="ref">413.43<span class="sd">±50.07</span></td><td>−0.01<span class="sd">±0.04</span></td><td>−51.53<span class="sd">±82.16</span></td><td>−1127.34<span class="sd">±134.67</span></td><td>7.75<span class="sd">±84.64</span></td><td class="mark">403.78<span class="sd">±50.08</span></td></tr>
+                    <tr><th scope="row"><var>γ̄</var> = 0.5</th><td>330.11<span class="sd">±52.49</span></td><td class="ref">413.43<span class="sd">±50.07</span></td><td>−0.06<span class="sd">±0.22</span></td><td>−51.53<span class="sd">±82.16</span></td><td>−1127.34<span class="sd">±134.67</span></td><td>7.75<span class="sd">±84.64</span></td><td class="mark">359.27<span class="sd">±50.75</span></td></tr>
+                    <tr><th scope="row"><var>γ̄</var> = 0.9</th><td>237.84<span class="sd">±48.81</span></td><td class="ref">413.43<span class="sd">±50.07</span></td><td>−0.10<span class="sd">±0.37</span></td><td>−51.53<span class="sd">±82.16</span></td><td>−1127.34<span class="sd">±134.67</span></td><td>7.75<span class="sd">±84.64</span></td><td class="mark">305.67<span class="sd">±49.28</span></td></tr>
+                    <tr class="group"><th colspan="8" scope="colgroup">Data skew <var>α</var><sub>D</sub>, with <var>γ̄</var> = 0.5</th></tr>
+                    <tr><th scope="row"><var>α</var><sub>D</sub> = 0.1</th><td>476.44<span class="sd">±63.75</span></td><td class="ref">574.73<span class="sd">±61.36</span></td><td>−0.06<span class="sd">±0.24</span></td><td>327.52<span class="sd">±93.44</span></td><td>−671.10<span class="sd">±143.28</span></td><td>408.51<span class="sd">±96.42</span></td><td class="mark">510.25<span class="sd">±61.96</span></td></tr>
+                    <tr><th scope="row"><var>α</var><sub>D</sub> = 0.9</th><td>278.91<span class="sd">±48.00</span></td><td class="ref">357.17<span class="sd">±45.71</span></td><td>−0.05<span class="sd">±0.22</span></td><td>−176.95<span class="sd">±78.47</span></td><td>−1274.49<span class="sd">±132.09</span></td><td>−124.45<span class="sd">±80.72</span></td><td class="mark">306.41<span class="sd">±46.41</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <p class="note">Mean ± standard deviation of the welfare gain over vanilla CFL across 30 seeds, with <var>ξ</var> = 90. WPR turns payments off (<var>ξ</var> = 0). WCO removes competition and serves as an idealized reference. WDG generates no data. RaDG generates a random amount, MaDG the 24,000-sample cap and Fixed-half 12,000. Competition values are scaled by 2 × 10⁻³.</p>
         </div>
-        <p class="note"><strong>Fig. 4.</strong> Average generated samples per organization (left) and social welfare (right) under CoCoGen+, across competition <var>γ̄</var> (× 2 × 10⁻³) and skew <var>α</var><sub>D</sub>, with <var>ξ</var> = 90. Average generation peaks at 52.2 samples on Fashion-MNIST, 72.8 on CIFAR-10 and 275 on CIFAR-100.</p>
 
-        <h3 id="compensation">Does paying rivals change behaviour?</h3>
-        <p>Payments add no welfare directly, because they sum to zero. They work by lowering residual competition. Under moderate competition, raising <var>ξ</var> from 10 to 200 cut the average <var>θ</var><sub>n</sub> from 2.63 to 0.89, a 66% drop. Average generation rose by 107% on Fashion-MNIST, 91% on CIFAR-10 and 33% on CIFAR-100.</p>
-        <p>Normalized welfare gain <var>ω</var> places each result between vanilla CFL (0%) and the competition-free reference WCO (100%). It rose on all three tasks.</p>
-        <div class="chart-card">
-          <ul class="legend" aria-label="Legend">
-            <li><i class="key hollow"></i><var>ξ</var> = 10</li>
-            <li><i class="key filled"></i><var>ξ</var> = 200</li>
-          </ul>
-          <div class="plot chart" id="chart-omega" role="group" aria-label="Normalized welfare gain at compensation rate 10 and 200, by dataset"></div>
-          <details class="table-view">
-            <summary>Show as table</summary>
-            <div class="table-wrap">
-              <table class="measure">
-                <thead><tr><th scope="col">Dataset</th><th scope="col"><var>ω</var> at <var>ξ</var> = 10</th><th scope="col"><var>ω</var> at <var>ξ</var> = 200</th></tr></thead>
-                <tbody>
-                  <tr><th scope="row">Fashion-MNIST</th><td>≈ 45%</td><td>≈ 81%</td></tr>
-                  <tr><th scope="row">CIFAR-10</th><td>≈ 50%</td><td>≈ 84%</td></tr>
-                  <tr><th scope="row">CIFAR-100</th><td>≈ 80%</td><td>≈ 94%</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </details>
+        <div class="fpanel" role="tabpanel" id="fd-2" aria-labelledby="fd-2-tab">
+          <p class="fp-count">Finding 2 of 5</p>
+          <h3 id="competition">What does competition cost?</h3>
+          <div class="prose">
+            <p>Raising average competition intensity from 0.1 to 0.9 cut CoCoGen+’s welfare gain by 64.58% on Fashion-MNIST, 59.86% on CIFAR-10 and 24.30% on CIFAR-100. Stronger rivalry raises residual competition <var>θ</var><sub>n</sub>, which weakens the incentive to generate.</p>
+            <p>Without payments, the gain fell faster. CoCoGen+’s lead over WPR therefore grew with competition. On CIFAR-100 it rose from 4.36 to 67.83.</p>
+          </div>
+          <div class="chart-card">
+            <ul class="legend" aria-label="Legend">
+              <li><i class="key s1"></i>CoCoGen+</li>
+              <li><i class="key s2"></i>WPR <span>(no payments)</span></li>
+              <li><i class="key ref"></i>WCO <span>(no competition)</span></li>
+            </ul>
+            <div class="minis chart" id="chart-competition" role="group" aria-label="Welfare gain over vanilla CFL against competition intensity, one panel per dataset"></div>
+            <p class="axis-title">Average competition intensity <var>γ̄</var> (× 2 × 10⁻³), with <var>α</var><sub>D</sub> = 0.5</p>
+            <noscript><p class="note">This chart needs JavaScript. Its values are in Table IV.</p></noscript>
+          </div>
+          <p class="note">Welfare gain over vanilla CFL. Each panel has its own scale. Values are the Table IV means; hover or focus a panel for standard deviations.</p>
         </div>
-        <p class="note">Approximate values reported in Section V-B under moderate competition (<var>γ̄</var> = 0.5 × 2 × 10⁻³).</p>
-        <p>Every organization kept non-negative utility at every compensation rate (Fig. 5). Organizations with smaller local datasets generated more. Those with larger datasets generated less and still benefited from the improved shared model. Across skew levels, payments recovered about 28–35% of the welfare gap between WPR and WCO.</p>
-        <figure class="plate">
-          <a class="zoom frame" href="assets/fig5-utility.webp" data-title="Fig. 5. Utility improvement and generated data across compensation rates"><img src="assets/fig5-utility.webp" width="2000" height="613" loading="lazy" alt="Three bar charts, one per dataset, showing utility improvement over xi equals 10 for organizations ranked by local data size, with generated data volume overlaid. Improvements grow with xi."></a>
-          <figcaption><strong>Fig. 5.</strong> Utility improvement over <var>ξ</var> = 10 (bars) and generated-data volume (markers) for selected organizations, ranked by local dataset size, with <var>α</var><sub>D</sub> = 0.5 and <var>γ̄</var> = 0.5 × 2 × 10⁻³.</figcaption>
-        </figure>
 
-        <h3 id="runtime">How fast is the solver?</h3>
-        <p>On an Intel Core i7-1365U CPU, solving one round’s game for ten organizations took about 1.5 ms, close to the WPR and WCO solvers. Bisection converged in all 810 games, in 37.6 ± 0.7 iterations on average.</p>
-        <p>With 2,000 organizations, the solver still finished in under 5 ms. At that size, setting up the pairwise coefficients (34.4 ms) becomes the main cost.</p>
-        <div class="compare" data-tabs>
-          <div class="options" role="tablist" aria-label="Runtime table">
-            <button type="button" role="tab" id="t5-tab" aria-controls="t5" aria-selected="true">Per game</button>
-            <button type="button" role="tab" id="t6-tab" aria-controls="t6" aria-selected="false">Scaling</button>
+        <div class="fpanel" role="tabpanel" id="fd-3" aria-labelledby="fd-3-tab">
+          <p class="fp-count">Finding 3 of 5</p>
+          <h3 id="heterogeneity">What happens when data is more skewed?</h3>
+          <div class="prose">
+            <p>With stronger label skew, organizations generated more synthetic data, yet social welfare fell (Fig. 4). Extra samples cost as much to generate and train on but help less, so they only partly offset the higher local loss.</p>
+            <p>The gain over vanilla CFL rose anyway, because vanilla CFL lost even more. From <var>α</var><sub>D</sub> = 0.9 to 0.1, CoCoGen+’s mean gain grew by 56.77% on Fashion-MNIST, 48.57% on CIFAR-10 and 66.53% on CIFAR-100.</p>
+            <p>Random and half-cap generation lowered welfare in most settings. The clear exception was the hardest case, CIFAR-100 with <var>α</var><sub>D</sub> = 0.1, where they gained 327.52 and 408.51. CoCoGen+ gained 510.25 there, 55.79% and 24.91% more.</p>
           </div>
-          <div class="panel" role="tabpanel" id="t5" aria-labelledby="t5-tab">
-            <div class="table-wrap">
-              <table class="measure">
-                <caption>Table V. Complexity and CPU runtime, N = 10</caption>
-                <thead><tr><th scope="col">Scheme</th><th scope="col">Preprocessing</th><th scope="col">Strategy computation</th><th scope="col">Solver time (ms)</th></tr></thead>
-                <tbody>
-                  <tr class="mark"><th scope="row">CoCoGen+</th><td>O(N²)</td><td>O(N(1 + K))</td><td>1.506 ± 0.187</td></tr>
-                  <tr><th scope="row">WPR</th><td>O(N²)</td><td>O(N(1 + K))</td><td>1.440 ± 0.146</td></tr>
-                  <tr><th scope="row">WCO</th><td>O(N)*</td><td>O(N(1 + K))</td><td>1.436 ± 0.114</td></tr>
-                  <tr><th scope="row">VCFL, WDG, RaDG, MaDG, Fixed-half</th><td>Not required</td><td>O(N)</td><td>Not timed</td></tr>
-                </tbody>
-              </table>
+          <div class="compare" data-tabs>
+            <div class="options" role="tablist" aria-label="Dataset for Fig. 4">
+              <button type="button" role="tab" id="f4-a-tab" aria-controls="f4-a" aria-selected="true">Fashion-MNIST</button>
+              <button type="button" role="tab" id="f4-b-tab" aria-controls="f4-b" aria-selected="false">CIFAR-10</button>
+              <button type="button" role="tab" id="f4-c-tab" aria-controls="f4-c" aria-selected="false">CIFAR-100</button>
             </div>
-            <p class="note">K is the number of bisection iterations. Mean ± std over 810 runs: three datasets, three skew levels, three competition levels and 30 seeds, with <var>ξ</var> = 90 in a single Python process. *With <var>θ</var><sub>n</sub> = 0, WCO’s preprocessing reduces to O(N).</p>
+            <div class="panel" role="tabpanel" id="f4-a" aria-labelledby="f4-a-tab"><figure class="plate"><a class="zoom frame" href="assets/fig4-fmnist.webp" data-title="Fig. 4(a). Fashion-MNIST with MobileNetV3-small"><img src="assets/fig4-fmnist.webp" width="1600" height="641" loading="lazy" alt="Heatmaps for Fashion-MNIST: average generated samples per organization and social welfare across competition intensity and heterogeneity level."></a></figure></div>
+            <div class="panel" role="tabpanel" id="f4-b" aria-labelledby="f4-b-tab"><figure class="plate"><a class="zoom frame" href="assets/fig4-cifar10.webp" data-title="Fig. 4(b). CIFAR-10 with MobileNetV2"><img src="assets/fig4-cifar10.webp" width="1600" height="641" loading="lazy" alt="Heatmaps for CIFAR-10: average generated samples per organization, from 16.00 to 72.80, and social welfare, from about 7320 to 7660, across competition intensity and heterogeneity level."></a></figure></div>
+            <div class="panel" role="tabpanel" id="f4-c" aria-labelledby="f4-c-tab"><figure class="plate"><a class="zoom frame" href="assets/fig4-cifar100.webp" data-title="Fig. 4(c). CIFAR-100 with ResNet-34"><img src="assets/fig4-cifar100.webp" width="1600" height="641" loading="lazy" alt="Heatmaps for CIFAR-100: average generated samples per organization and social welfare across competition intensity and heterogeneity level."></a></figure></div>
           </div>
-          <div class="panel" role="tabpanel" id="t6" aria-labelledby="t6-tab">
-            <div class="table-wrap">
-              <table class="measure">
-                <caption>Table VI. CoCoGen+ scaling on CIFAR-10</caption>
-                <thead><tr><th scope="col">Organizations N</th><th scope="col">Parameter preprocessing (ms)</th><th scope="col">Solver time (ms)</th></tr></thead>
-                <tbody>
-                  <tr><th scope="row">10</th><td>0.108 ± 0.003</td><td>1.453 ± 0.029</td></tr>
-                  <tr><th scope="row">100</th><td>0.139 ± 0.016</td><td>1.659 ± 0.146</td></tr>
-                  <tr><th scope="row">1,000</th><td>4.741 ± 0.317</td><td>3.155 ± 0.113</td></tr>
-                  <tr><th scope="row">2,000</th><td>34.412 ± 1.356</td><td>4.431 ± 0.187</td></tr>
-                </tbody>
-              </table>
+          <p class="note"><strong>Fig. 4.</strong> Average generated samples per organization (left) and social welfare (right) under CoCoGen+, across competition <var>γ̄</var> (× 2 × 10⁻³) and skew <var>α</var><sub>D</sub>, with <var>ξ</var> = 90. Average generation peaks at 52.2 samples on Fashion-MNIST, 72.8 on CIFAR-10 and 275 on CIFAR-100.</p>
+        </div>
+
+        <div class="fpanel" role="tabpanel" id="fd-4" aria-labelledby="fd-4-tab">
+          <p class="fp-count">Finding 4 of 5</p>
+          <h3 id="compensation">Does paying rivals change behaviour?</h3>
+          <div class="prose">
+            <p>Payments add no welfare directly, because they sum to zero. They work by lowering residual competition. Under moderate competition, raising <var>ξ</var> from 10 to 200 cut the average <var>θ</var><sub>n</sub> from 2.63 to 0.89, a 66% drop. Average generation rose by 107% on Fashion-MNIST, 91% on CIFAR-10 and 33% on CIFAR-100.</p>
+            <p>Normalized welfare gain <var>ω</var> places each result between vanilla CFL (0%) and the competition-free reference WCO (100%). It rose on all three tasks.</p>
+          </div>
+          <div class="chart-card">
+            <ul class="legend" aria-label="Legend">
+              <li><i class="key hollow"></i><var>ξ</var> = 10</li>
+              <li><i class="key filled"></i><var>ξ</var> = 200</li>
+            </ul>
+            <div class="plot chart" id="chart-omega" role="group" aria-label="Normalized welfare gain at compensation rate 10 and 200, by dataset"></div>
+            <details class="table-view">
+              <summary>Show as table</summary>
+              <div class="table-wrap">
+                <table class="measure">
+                  <thead><tr><th scope="col">Dataset</th><th scope="col"><var>ω</var> at <var>ξ</var> = 10</th><th scope="col"><var>ω</var> at <var>ξ</var> = 200</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">Fashion-MNIST</th><td>≈ 45%</td><td>≈ 81%</td></tr>
+                    <tr><th scope="row">CIFAR-10</th><td>≈ 50%</td><td>≈ 84%</td></tr>
+                    <tr><th scope="row">CIFAR-100</th><td>≈ 80%</td><td>≈ 94%</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </details>
+          </div>
+          <p class="note">Approximate values reported in Section V-B under moderate competition (<var>γ̄</var> = 0.5 × 2 × 10⁻³).</p>
+          <div class="prose after">
+            <p>Every organization kept non-negative utility at every compensation rate (Fig. 5). Organizations with smaller local datasets generated more. Those with larger datasets generated less and still benefited from the improved shared model. Across skew levels, payments recovered about 28–35% of the welfare gap between WPR and WCO.</p>
+          </div>
+          <figure class="plate">
+            <a class="zoom frame" href="assets/fig5-utility.webp" data-title="Fig. 5. Utility improvement and generated data across compensation rates"><img src="assets/fig5-utility.webp" width="2000" height="613" loading="lazy" alt="Three bar charts, one per dataset, showing utility improvement over xi equals 10 for organizations ranked by local data size, with generated data volume overlaid. Improvements grow with xi."></a>
+            <figcaption><strong>Fig. 5.</strong> Utility improvement over <var>ξ</var> = 10 (bars) and generated-data volume (markers) for selected organizations, ranked by local dataset size, with <var>α</var><sub>D</sub> = 0.5 and <var>γ̄</var> = 0.5 × 2 × 10⁻³.</figcaption>
+          </figure>
+        </div>
+
+        <div class="fpanel" role="tabpanel" id="fd-5" aria-labelledby="fd-5-tab">
+          <p class="fp-count">Finding 5 of 5</p>
+          <h3 id="runtime">How fast is the solver?</h3>
+          <div class="prose">
+            <p>On an Intel Core i7-1365U CPU, solving one round’s game for ten organizations took about 1.5 ms, close to the WPR and WCO solvers. Bisection converged in all 810 games, in 37.6 ± 0.7 iterations on average.</p>
+            <p>With 2,000 organizations, the solver still finished in under 5 ms. At that size, setting up the pairwise coefficients (34.4 ms) becomes the main cost.</p>
+          </div>
+          <div class="compare" data-tabs>
+            <div class="options" role="tablist" aria-label="Runtime table">
+              <button type="button" role="tab" id="t5-tab" aria-controls="t5" aria-selected="true">Per game</button>
+              <button type="button" role="tab" id="t6-tab" aria-controls="t6" aria-selected="false">Scaling</button>
             </div>
-            <p class="note"><var>α</var><sub>D</sub> = 0.5, competition drawn from U(0, 1) × 2 × 10⁻³, 30 seeds per size. To keep decisions nontrivial as N grows, <var>ψ</var><sub>n</sub> is multiplied by N/10 and each <var>γ</var><sub>n,n′</sub> by 9/(N − 1). About 37 iterations at every size.</p>
+            <div class="panel" role="tabpanel" id="t5" aria-labelledby="t5-tab">
+              <p class="caption-out">Table V. Complexity and CPU runtime, N = 10</p>
+              <div class="table-wrap">
+                <table class="measure">
+                  <caption class="sr">Table V. Complexity and CPU runtime, N = 10</caption>
+                  <thead><tr><th scope="col">Scheme</th><th scope="col">Preprocessing</th><th scope="col">Strategy computation</th><th scope="col">Solver time (ms)</th></tr></thead>
+                  <tbody>
+                    <tr class="mark"><th scope="row">CoCoGen+</th><td>O(N²)</td><td>O(N(1 + K))</td><td>1.506 ± 0.187</td></tr>
+                    <tr><th scope="row">WPR</th><td>O(N²)</td><td>O(N(1 + K))</td><td>1.440 ± 0.146</td></tr>
+                    <tr><th scope="row">WCO</th><td>O(N)*</td><td>O(N(1 + K))</td><td>1.436 ± 0.114</td></tr>
+                    <tr><th scope="row">VCFL, WDG, RaDG, MaDG, Fixed-half</th><td>Not required</td><td>O(N)</td><td>Not timed</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="note">K is the number of bisection iterations. Mean ± std over 810 runs: three datasets, three skew levels, three competition levels and 30 seeds, with <var>ξ</var> = 90 in a single Python process. *With <var>θ</var><sub>n</sub> = 0, WCO’s preprocessing reduces to O(N).</p>
+            </div>
+            <div class="panel" role="tabpanel" id="t6" aria-labelledby="t6-tab">
+              <p class="caption-out">Table VI. CoCoGen+ scaling on CIFAR-10</p>
+              <div class="table-wrap">
+                <table class="measure">
+                  <caption class="sr">Table VI. CoCoGen+ scaling on CIFAR-10</caption>
+                  <thead><tr><th scope="col">Organizations N</th><th scope="col">Parameter preprocessing (ms)</th><th scope="col">Solver time (ms)</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">10</th><td>0.108 ± 0.003</td><td>1.453 ± 0.029</td></tr>
+                    <tr><th scope="row">100</th><td>0.139 ± 0.016</td><td>1.659 ± 0.146</td></tr>
+                    <tr><th scope="row">1,000</th><td>4.741 ± 0.317</td><td>3.155 ± 0.113</td></tr>
+                    <tr><th scope="row">2,000</th><td>34.412 ± 1.356</td><td>4.431 ± 0.187</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="note"><var>α</var><sub>D</sub> = 0.5, competition drawn from U(0, 1) × 2 × 10⁻³, 30 seeds per size. To keep decisions nontrivial as N grows, <var>ψ</var><sub>n</sub> is multiplied by N/10 and each <var>γ</var><sub>n,n′</sub> by 9/(N − 1). About 37 iterations at every size.</p>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="citation" class="section" aria-label="Citation">
-      <aside>
-        <h2 class="section-label">Citation</h2>
-        <p class="venue-line">Accepted in IEEE Transactions on Mobile Computing, 2026</p>
-        <p class="side-note">DOI <a href="https://doi.org/10.1109/TMC.2026.3766254">10.1109/TMC.2026.3766254</a></p>
-        <p class="side-note">Supported by Research Ireland under Grant 18/CRT/6222. Quoc-Viet Pham is supported in part by Research Ireland under the EIC CHIST-ERA SHIELD project (Project No. 216449, Award No. 19226).</p>
-      </aside>
-      <div class="prose">
-        <div class="cite-actions">
-          <h2>BibTeX</h2>
-          <button type="button" class="button" id="copy-bib"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy</span></button>
-          <a class="button" href="citation.bib" download="nguyen2026cocogen.bib"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>Download</a>
-        </div>
+    <!-- 04 Citation -->
+    <section id="citation" class="chapter wrap" aria-labelledby="cite-title">
+      <div class="sheet dark">
+        <header class="ch-head">
+          <span class="ch-num" aria-hidden="true">04</span>
+          <div>
+            <p class="ch-label">Citation</p>
+            <h2 id="cite-title">BibTeX</h2>
+          </div>
+          <div class="cite-actions">
+            <button type="button" class="button" id="copy-bib"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy</span></button>
+            <a class="button" href="citation.bib" download="nguyen2026cocogen.bib"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>Download</a>
+          </div>
+        </header>
+        <div class="cite-grid">
+          <div>
 <pre class="bib" id="bibtex" tabindex="0">@article{nguyen2026cocogen,
   title   = {Cooperate to Compete: Strategic Data Generation and Incentivization Framework for Coopetitive Cross-Silo Federated Learning},
   author  = {Nguyen, Thanh Linh and Van Huynh, Nguyen and Pham, Quoc-Viet},
@@ -522,9 +632,9 @@
   year    = {2026},
   doi     = {10.1109/TMC.2026.3766254}
 }</pre>
-        <p id="copy-status" role="status"></p>
-        <details class="extra secondary-bib">
-          <summary>Conference version, IEEE GLOBECOM 2025</summary>
+            <p id="copy-status" role="status"></p>
+            <details class="extra secondary-bib">
+              <summary>Conference version, IEEE GLOBECOM 2025</summary>
 <pre class="bib" tabindex="0">@inproceedings{nguyen2025coopetitive,
   title     = {A Coopetitive-Compatible Data Generation Framework for Cross-silo Federated Learning},
   author    = {Nguyen, Thanh Linh and Pham, Quoc-Viet},
@@ -534,12 +644,19 @@
   year      = {2025},
   doi       = {10.1109/GLOBECOM59602.2025.11432061}
 }</pre>
-        </details>
+            </details>
+          </div>
+          <aside class="cite-side">
+            <p class="venue-line">Accepted in IEEE Transactions on Mobile Computing, 2026</p>
+            <p class="side-note">DOI <a href="https://doi.org/10.1109/TMC.2026.3766254">10.1109/TMC.2026.3766254</a></p>
+            <p class="side-note">Supported by Research Ireland under Grant 18/CRT/6222. Quoc-Viet Pham is supported in part by Research Ireland under the EIC CHIST-ERA SHIELD project (Project No. 216449, Award No. 19226).</p>
+          </aside>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer class="wrap foot">
+  <footer class="foot wrap">
     <a class="back-link" href="/publications/"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>All publications</a>
     <a href="/">Thanh Linh Nguyen<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
   </footer>

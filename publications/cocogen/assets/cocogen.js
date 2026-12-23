@@ -24,77 +24,80 @@
     return t;
   }
   function toArray(list) { return Array.prototype.slice.call(list); }
+  function onMotionChange(fn) {
+    if (reduceMotion.addEventListener) { reduceMotion.addEventListener('change', fn); }
+    else { reduceMotion.addListener(fn); }
+  }
+  /* Arrow-key navigation shared by every tab list */
+  function arrowIndex(e, i, n, vertical) {
+    var fwd = vertical ? ['ArrowDown', 'ArrowRight'] : ['ArrowRight'];
+    var back = vertical ? ['ArrowUp', 'ArrowLeft'] : ['ArrowLeft'];
+    if (fwd.indexOf(e.key) >= 0) { return (i + 1) % n; }
+    if (back.indexOf(e.key) >= 0) { return (i - 1 + n) % n; }
+    if (e.key === 'Home') { return 0; }
+    if (e.key === 'End') { return n - 1; }
+    return null;
+  }
 
-  /* Hero: three-step explainer */
-  function initPrimer() {
+  /* Overview: three-part story. Each segment's bar fills over 6 s; the next part starts when it ends. */
+  function initStory() {
     var primer = document.getElementById('primer');
     if (!primer) { return; }
-    var steps = primer.querySelector('.steps');
-    var buttons = toArray(steps.querySelectorAll('button'));
+    var story = primer.querySelector('.story');
+    var play = story.querySelector('.play');
+    var segs = toArray(story.querySelectorAll('.seg'));
+    var caps = toArray(primer.querySelectorAll('.cap'));
     var scene = primer.querySelector('svg.scene');
-    var autoAdvance = document.createElement('input');
-    var control = htmlEl('label', 'auto-advance');
-    var current = 1, timer = null, visible = true;
+    var current = 1, auto = !reduceMotion.matches, visible = true;
 
     function set(n) {
       current = n;
       primer.setAttribute('data-step', String(n));
-      buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(Number(b.getAttribute('data-step')) === n)); });
+      segs.forEach(function (s) {
+        var k = Number(s.getAttribute('data-step'));
+        s.setAttribute('aria-pressed', String(k === n));
+        s.classList.toggle('done', k < n);
+      });
+      caps.forEach(function (c) { c.classList.toggle('on', Number(c.getAttribute('data-step')) === n); });
     }
-    function halt() { if (timer) { clearInterval(timer); timer = null; } }
-    function run() {
-      if (!autoAdvance.checked || timer || !visible || document.hidden || steps.contains(document.activeElement)) { return; }
-      timer = setInterval(function () { set(current % buttons.length + 1); }, 6000);
-    }
-    function updatePlayback() {
-      halt();
-      primer.classList.toggle('allow-motion', autoAdvance.checked);
+    function sync() {
+      story.classList.toggle('manual', !auto);
+      story.classList.toggle('paused', auto && (!visible || document.hidden));
+      primer.classList.toggle('allow-motion', auto);
+      play.setAttribute('aria-pressed', String(auto));
       if (scene.pauseAnimations) {
-        if (reduceMotion.matches && !autoAdvance.checked) { scene.pauseAnimations(); }
+        if (reduceMotion.matches && !auto) { scene.pauseAnimations(); }
         else { scene.unpauseAnimations(); }
       }
-      run();
     }
-    function applyMotionPreference() {
-      autoAdvance.checked = !reduceMotion.matches;
-      updatePlayback();
-    }
-    autoAdvance.type = 'checkbox';
-    autoAdvance.setAttribute('aria-controls', 'primer');
-    control.appendChild(autoAdvance);
-    control.appendChild(document.createTextNode(' Auto-advance steps'));
-    primer.insertBefore(control, steps);
-    autoAdvance.addEventListener('change', updatePlayback);
-    buttons.forEach(function (b) {
-      b.addEventListener('click', function () {
-        autoAdvance.checked = false;
-        updatePlayback();
-        set(Number(b.getAttribute('data-step')));
+    segs.forEach(function (s) {
+      s.addEventListener('click', function () {
+        auto = false;
+        set(Number(s.getAttribute('data-step')));
+        sync();
+      });
+      s.querySelector('.bar i').addEventListener('animationend', function () {
+        if (auto && Number(s.getAttribute('data-step')) === current) { set(current % segs.length + 1); }
       });
     });
-    steps.addEventListener('focusin', halt);
-    steps.addEventListener('focusout', function (e) {
-      if (!steps.contains(e.relatedTarget)) { run(); }
-    });
-    document.addEventListener('visibilitychange', function () {
-      if (document.hidden) { halt(); } else { run(); }
-    });
+    play.addEventListener('click', function () { auto = !auto; sync(); });
+    document.addEventListener('visibilitychange', sync);
     if ('IntersectionObserver' in window) {
       visible = false;
       new IntersectionObserver(function (entries) {
         visible = entries[0].isIntersecting;
-        if (visible) { run(); } else { halt(); }
+        sync();
       }).observe(scene);
     }
-    if (reduceMotion.addEventListener) { reduceMotion.addEventListener('change', applyMotionPreference); }
-    else { reduceMotion.addListener(applyMotionPreference); }
-    applyMotionPreference();
+    onMotionChange(function () { auto = !reduceMotion.matches; sync(); });
+    set(1);
+    sync();
   }
 
-  /* Tabs */
+  /* Dataset and table tabs */
   function initTabs() {
     toArray(document.querySelectorAll('[data-tabs]')).forEach(function (group) {
-      var tabs = toArray(group.querySelectorAll('[role="tab"]'));
+      var tabs = toArray(group.querySelector('.options').querySelectorAll('[role="tab"]'));
       function select(tab, focus) {
         tabs.forEach(function (t) {
           var on = t === tab;
@@ -108,11 +111,7 @@
       tabs.forEach(function (t, i) {
         t.addEventListener('click', function () { select(t); });
         t.addEventListener('keydown', function (e) {
-          var j = null;
-          if (e.key === 'ArrowRight') { j = (i + 1) % tabs.length; }
-          else if (e.key === 'ArrowLeft') { j = (i - 1 + tabs.length) % tabs.length; }
-          else if (e.key === 'Home') { j = 0; }
-          else if (e.key === 'End') { j = tabs.length - 1; }
+          var j = arrowIndex(e, i, tabs.length, false);
           if (j !== null) { e.preventDefault(); select(tabs[j], true); }
         });
       });
@@ -120,45 +119,51 @@
     });
   }
 
-  /* Method: Fig. 2 spotlight follows the step being read */
-  function initWalkthrough() {
-    var wt = document.querySelector('.walkthrough');
-    if (!wt) { return; }
-    var steps = toArray(wt.querySelectorAll('.method-step'));
-    var holes = wt.querySelector('.spot .holes');
-    var rings = wt.querySelector('.spot .rings');
-    var now = wt.querySelector('.step-now');
-    var active = -1;
+  /* Method: Fig. 2 with a step timeline. The selected step is spotlit on the figure. */
+  function initExplorer() {
+    var ex = document.getElementById('walkthrough');
+    if (!ex) { return; }
+    var track = ex.querySelector('.ex-track');
+    var tabs = toArray(track.querySelectorAll('[role="tab"]'));
+    var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
+    var holes = ex.querySelector('.spot .holes');
+    var rings = ex.querySelector('.spot .rings');
+    var count = ex.querySelector('.ex-nav .count');
+    var prev = ex.querySelector('.ex-nav .prev');
+    var next = ex.querySelector('.ex-nav .next');
+    var active = 0;
 
-    function show(i) {
-      if (i === active || i < 0) { return; }
+    function show(i, focus) {
       active = i;
-      steps.forEach(function (s, j) {
-        s.classList.toggle('active', j === i);
-        if (j === i) { s.setAttribute('aria-current', 'step'); } else { s.removeAttribute('aria-current'); }
+      tabs.forEach(function (t, j) {
+        var on = j === i;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        panels[j].hidden = !on;
       });
       holes.textContent = '';
       rings.textContent = '';
-      steps[i].getAttribute('data-spot').split(';').forEach(function (box) {
+      panels[i].getAttribute('data-spot').split(';').forEach(function (box) {
         var v = box.split(',').map(Number);
         [holes, rings].forEach(function (g) { svgEl('rect', { x: v[0], y: v[1], width: v[2], height: v[3] }, g); });
       });
-      now.textContent = 'Step ' + (i + 1) + ' of ' + steps.length + ': ' + steps[i].querySelector('h3').textContent + '.';
+      count.textContent = 'Step ' + (i + 1) + ' of ' + tabs.length;
+      prev.disabled = i === 0;
+      next.disabled = i === tabs.length - 1;
+      if (track.scrollWidth > track.clientWidth) {
+        track.scrollTo({ left: tabs[i].offsetLeft - (track.clientWidth - tabs[i].offsetWidth) / 2, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+      }
+      if (focus) { tabs[i].focus({ preventScroll: true }); }
     }
-
-    steps.forEach(function (s, i) {
-      s.tabIndex = 0;
-      s.addEventListener('click', function () { show(i); });
-      s.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(i); }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { show(i); });
+      t.addEventListener('keydown', function (e) {
+        var j = arrowIndex(e, i, tabs.length, false);
+        if (j !== null) { e.preventDefault(); show(j, true); }
       });
     });
-    if ('IntersectionObserver' in window) {
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) { if (e.isIntersecting) { show(steps.indexOf(e.target)); } });
-      }, { rootMargin: '-40% 0px -55% 0px' });
-      steps.forEach(function (s) { io.observe(s); });
-    }
+    prev.addEventListener('click', function () { if (active > 0) { show(active - 1); } });
+    next.addEventListener('click', function () { if (active < tabs.length - 1) { show(active + 1); } });
     show(0);
   }
 
@@ -321,6 +326,7 @@
     });
   }
 
+  /* Charts draw at their container's width, and redraw when it changes or their panel opens. */
   function initCharts() {
     var jobs = [];
     var comp = document.getElementById('chart-competition');
@@ -339,7 +345,7 @@
     function render() {
       jobs.forEach(function (j) {
         var w = j.el.clientWidth;
-        if (w !== j.w) { j.w = w; j.draw(j.el); }
+        if (w > 0 && w !== j.w) { j.w = w; j.draw(j.el); }
       });
     }
     render();
@@ -347,22 +353,105 @@
     var schedule = function () { cancelAnimationFrame(frame); frame = requestAnimationFrame(render); };
     if ('ResizeObserver' in window) { new ResizeObserver(schedule).observe(document.body); }
     else { window.addEventListener('resize', schedule); }
+    return render;
   }
 
-  /* Results: highlight the chapter being read */
-  function initChapters() {
-    var links = toArray(document.querySelectorAll('.chapters a'));
-    if (!links.length || !('IntersectionObserver' in window)) { return; }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) { return; }
-        links.forEach(function (l) { l.classList.toggle('current', l.getAttribute('href') === '#' + e.target.id); });
+  /* Results: one card per finding; the card opens that finding's evidence below. */
+  function initFindings(afterShow) {
+    var list = document.querySelector('.findings');
+    if (!list) { return; }
+    var tabs = toArray(list.querySelectorAll('[role="tab"]'));
+    var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
+    var names = tabs.map(function (t) { return t.querySelector('.f-name').textContent; });
+
+    function select(i, focus) {
+      tabs.forEach(function (t, j) {
+        var on = j === i;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        panels[j].hidden = !on;
       });
-    }, { rootMargin: '0px 0px -70% 0px' });
-    links.forEach(function (l) {
-      var target = document.getElementById(l.getAttribute('href').slice(1));
-      if (target) { io.observe(target); }
+      if (afterShow) { afterShow(); }
+      if (focus) { tabs[i].focus(); }
+    }
+    function bringIntoView(el) {
+      var top = el.getBoundingClientRect().top;
+      if (top < 0 || top > window.innerHeight * 0.7) { el.scrollIntoView({ block: 'start' }); }
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { select(i); bringIntoView(panels[i]); });
+      t.addEventListener('keydown', function (e) {
+        var j = arrowIndex(e, i, tabs.length, true);
+        if (j !== null) { e.preventDefault(); select(j, true); }
+      });
     });
+    panels.forEach(function (p, i) {
+      var j = (i + 1) % tabs.length;
+      var foot = htmlEl('div', 'fp-foot');
+      var b = htmlEl('button', 'button');
+      b.type = 'button';
+      b.appendChild(document.createTextNode(i + 1 < tabs.length ? 'Next finding: ' + names[j] : 'Back to finding 1: ' + names[j]));
+      b.insertAdjacentHTML('beforeend', '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>');
+      b.addEventListener('click', function () {
+        select(j);
+        list.scrollIntoView({ block: 'start' });
+        tabs[j].focus({ preventScroll: true });
+      });
+      foot.appendChild(b);
+      p.appendChild(foot);
+    });
+
+    /* Links to an anchor inside a closed finding open that finding first. */
+    function panelFor(id) {
+      var el = id && document.getElementById(id);
+      if (!el) { return null; }
+      for (var i = 0; i < panels.length; i++) { if (panels[i].contains(el)) { return { i: i, el: el }; } }
+      return null;
+    }
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+      if (!a) { return; }
+      var hit = panelFor(a.getAttribute('href').slice(1));
+      if (hit && panels[hit.i].hidden) { select(hit.i); }
+    });
+    window.addEventListener('hashchange', function () {
+      var hit = panelFor(location.hash.slice(1));
+      if (hit && panels[hit.i].hidden) { select(hit.i); hit.el.scrollIntoView(); }
+    });
+    var start = panelFor(location.hash.slice(1));
+    select(start ? start.i : 0);
+    if (start) { requestAnimationFrame(function () { start.el.scrollIntoView(); }); }
+  }
+
+  /* Dock: highlight the chapter being read and show how far down the page the reader is. */
+  function initDock() {
+    var dock = document.querySelector('.dock');
+    if (!dock) { return; }
+    var links = toArray(dock.querySelectorAll('a'));
+    var meter = dock.querySelector('.meter');
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) { return; }
+          links.forEach(function (l) {
+            var on = l.getAttribute('href') === '#' + e.target.id;
+            l.classList.toggle('on', on);
+            if (on) { l.setAttribute('aria-current', 'location'); } else { l.removeAttribute('aria-current'); }
+          });
+        });
+      }, { rootMargin: '-45% 0px -50% 0px' });
+      ['overview'].concat(links.map(function (l) { return l.getAttribute('href').slice(1); })).forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) { io.observe(el); }
+      });
+    }
+    var frame = 0;
+    function progress() {
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      meter.style.setProperty('--p', max > 0 ? Math.min(1, window.scrollY / max).toFixed(4) : '0');
+    }
+    window.addEventListener('scroll', function () { cancelAnimationFrame(frame); frame = requestAnimationFrame(progress); }, { passive: true });
+    progress();
   }
 
   /* Citation: copy BibTeX */
@@ -401,7 +490,7 @@
       var a = e.target.closest ? e.target.closest('a.zoom') : null;
       if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) { return; }
       e.preventDefault();
-      var inner = a.querySelector('img');
+      var inner = a.querySelector('img') || a.closest('.spot-frame').querySelector('img');
       img.src = a.getAttribute('href');
       img.alt = inner ? inner.alt : '';
       title.textContent = a.getAttribute('data-title') || '';
@@ -411,11 +500,12 @@
     dlg.addEventListener('click', function (e) { if (e.target === dlg) { dlg.close(); } });
   }
 
-  initPrimer();
+  initStory();
   initTabs();
-  initWalkthrough();
-  initCharts();
-  initChapters();
+  initExplorer();
+  var renderCharts = initCharts();
+  initFindings(renderCharts);
+  initDock();
   initCopy();
   initViewer();
 })();
