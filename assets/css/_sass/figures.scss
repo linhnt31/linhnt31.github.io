@@ -86,35 +86,42 @@
   vertical-align: 0.08em;
 }
 
-.tag-paper      { color: #2e7d32; border-color: #a5d6a7; }
-
-/* "Live" pulsing dot inside Paper tags */
 .tag-paper {
   position: relative;
-  padding-left: 1.15em;
+  padding-left: 1.45em;
+  color: #2e7d32;
+  border-color: #a5d6a7;
+
+  &::before,
+  &::after {
+    position: absolute;
+    left: 0.45em;
+    top: 50%;
+    width: 0.55em;
+    height: 0.55em;
+    margin-top: -0.275em;
+    border-radius: 50%;
+  }
 
   &::before {
     content: "";
-    position: absolute;
-    left: 0.4em;
-    top: 50%;
-    width: 0.45em;
-    height: 0.45em;
-    margin-top: -0.225em;
-    border-radius: 50%;
-    background: #2e7d32;
-    animation: tag-live 1.6s ease-out infinite;
+    background: currentColor;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    &::after {
+      content: "";
+      box-sizing: border-box;
+      border: 1px solid currentColor;
+      animation: paper-pulse 1.6s ease-out infinite;
+    }
   }
 }
 
-@keyframes tag-live {
-  0%   { box-shadow: 0 0 0 0 rgba(46, 125, 50, 0.6); }
-  70%  { box-shadow: 0 0 0 0.35em rgba(46, 125, 50, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(46, 125, 50, 0); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .tag-paper::before { animation: none; }
+@keyframes paper-pulse {
+  0%   { transform: scale(1); opacity: 0.9; }
+  55%  { opacity: 0.7; }
+  100% { transform: scale(2.2); opacity: 0; }
 }
 .tag-preprint   { color: #2d84ac; border-color: #9ecbe0; }
 .tag-talk       { color: #6a1b9a; border-color: #ce93d8; }
