@@ -1,0 +1,116 @@
+/* Publications: IEEE-style reference list with a hanging [J1] / [C1] label column */
+.pub-key {
+  margin: 0 0 0.6em;
+  font-size: $small-font-size;
+  color: #666;
+}
+
+.refs {
+  list-style: none;
+  margin: 0.3em 0 2.2em;
+  padding: 0;
+}
+
+.refs > li {
+  display: grid;
+  grid-template-columns: 3.3em minmax(0, 1fr);
+  column-gap: 0.7em;
+  padding: 0.95em 0;
+  border-top: 1px solid #ececec;
+  scroll-margin-top: 1em;
+}
+
+.refs > li:first-child {
+  border-top: 0;
+}
+
+/* Briefly mark the reference a link points to, e.g. /publications/#J6 */
+.refs > li:target {
+  background: #f1f8fb;
+  box-shadow: -0.6em 0 0 #f1f8fb, 0.6em 0 0 #f1f8fb;
+}
+
+.ref-label {
+  font-weight: 700;
+  line-height: 1.6;
+  color: $brand-color;
+  font-variant-numeric: tabular-nums;
+}
+
+.ref-cite {
+  line-height: 1.6;
+
+  .me {
+    font-weight: 700;
+    color: #111;
+  }
+
+  /* DOI links are long; let them break on narrow screens */
+  a {
+    color: $brand-color;
+    overflow-wrap: anywhere;
+  }
+
+  a.ref-title {
+    color: #222;
+    overflow-wrap: normal;
+    text-decoration: underline;
+    text-decoration-color: #b9d8e6;
+    text-underline-offset: 0.18em;
+    transition: color 0.2s, text-decoration-color 0.2s;
+
+    &:hover {
+      color: $brand-color;
+      text-decoration-color: $brand-color;
+    }
+  }
+}
+
+/* Everything that is not part of the IEEE citation sits on one quiet line below it */
+.ref-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35em 0.6em;
+  margin-top: 0.45em;
+  font-size: 0.86em;
+  line-height: 1.5;
+  color: #666;
+
+  .tag {
+    margin: 0;
+    font-size: 0.9em;
+  }
+
+  a {
+    color: $brand-color;
+  }
+}
+
+.ref-links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.3em;
+  margin-left: auto;
+
+  .news-link {
+    margin: 0;
+    font-size: 0.95em;
+  }
+}
+
+.tag-accepted { color: #2e7d32; border-color: #a5d6a7; background-color: #f1f8f1; font-weight: 600; }
+.tag-if       { color: #a51d24; border-color: #e3a3a7; background-color: #fff5f5; font-weight: 600; }
+.tag-review   { color: #8a6d00; border-color: #e6cf7a; background-color: #fffaeb; }
+.tag-workshop { color: #455a64; border-color: #b0bec5; }
+
+@include media-query($on-palm) {
+  .refs > li {
+    grid-template-columns: 2.7em minmax(0, 1fr);
+    column-gap: 0.5em;
+  }
+
+  .ref-links {
+    margin-left: 0;
+  }
+}
