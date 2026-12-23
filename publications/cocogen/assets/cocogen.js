@@ -29,9 +29,12 @@
   function initPrimer() {
     var primer = document.getElementById('primer');
     if (!primer) { return; }
-    var buttons = toArray(primer.querySelectorAll('.steps button'));
+    var steps = primer.querySelector('.steps');
+    var buttons = toArray(steps.querySelectorAll('button'));
     var scene = primer.querySelector('svg.scene');
-    var current = 1, timer = null, stopped = false, visible = false;
+    var autoAdvance = document.createElement('input');
+    var control = htmlEl('label', 'auto-advance');
+    var current = 1, timer = null, visible = true;
 
     function set(n) {
       current = n;
@@ -40,22 +43,52 @@
     }
     function halt() { if (timer) { clearInterval(timer); timer = null; } }
     function run() {
-      if (stopped || reduceMotion.matches || timer || !visible) { return; }
+      if (!autoAdvance.checked || timer || !visible || document.hidden || steps.contains(document.activeElement)) { return; }
       timer = setInterval(function () { set(current % buttons.length + 1); }, 6000);
     }
+    function updatePlayback() {
+      halt();
+      primer.classList.toggle('allow-motion', autoAdvance.checked);
+      if (scene.pauseAnimations) {
+        if (reduceMotion.matches && !autoAdvance.checked) { scene.pauseAnimations(); }
+        else { scene.unpauseAnimations(); }
+      }
+      run();
+    }
+    function applyMotionPreference() {
+      autoAdvance.checked = !reduceMotion.matches;
+      updatePlayback();
+    }
+    autoAdvance.type = 'checkbox';
+    autoAdvance.setAttribute('aria-controls', 'primer');
+    control.appendChild(autoAdvance);
+    control.appendChild(document.createTextNode(' Auto-advance steps'));
+    primer.insertBefore(control, steps);
+    autoAdvance.addEventListener('change', updatePlayback);
     buttons.forEach(function (b) {
-      b.addEventListener('click', function () { stopped = true; halt(); set(Number(b.getAttribute('data-step'))); });
+      b.addEventListener('click', function () {
+        autoAdvance.checked = false;
+        updatePlayback();
+        set(Number(b.getAttribute('data-step')));
+      });
     });
-    primer.addEventListener('pointerenter', halt);
-    primer.addEventListener('pointerleave', run);
-    primer.addEventListener('focusin', halt);
+    steps.addEventListener('focusin', halt);
+    steps.addEventListener('focusout', function (e) {
+      if (!steps.contains(e.relatedTarget)) { run(); }
+    });
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) { halt(); } else { run(); }
+    });
     if ('IntersectionObserver' in window) {
+      visible = false;
       new IntersectionObserver(function (entries) {
         visible = entries[0].isIntersecting;
         if (visible) { run(); } else { halt(); }
-      }, { threshold: 0.4 }).observe(primer);
-    } else { visible = true; run(); }
-    if (reduceMotion.matches && scene && scene.pauseAnimations) { scene.pauseAnimations(); }
+      }).observe(scene);
+    }
+    if (reduceMotion.addEventListener) { reduceMotion.addEventListener('change', applyMotionPreference); }
+    else { reduceMotion.addListener(applyMotionPreference); }
+    applyMotionPreference();
   }
 
   /* Tabs */

@@ -118,6 +118,8 @@ sub, sup { line-height: 0 }
 .scene-legend .k-rival { border-color: var(--rival); border-top-style: dotted }
 .scene-legend .k-pay { border-color: var(--coin) }
 .scene-legend .k-gen { width: 10px; height: 10px; border: 0; border-radius: 2px; background: color-mix(in srgb, var(--series-1) 55%, white) }
+.auto-advance { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); cursor: pointer }
+.auto-advance input { margin: 0; accent-color: var(--accent) }
 .steps { display: grid; gap: 4px; margin-top: 16px }
 .steps button { display: grid; grid-template-columns: 34px 1fr; gap: 6px; padding: 12px 14px; border-radius: 10px; text-align: left; color: var(--muted); font-size: 14.5px; line-height: 1.5; transition: background .25s, color .25s }
 .steps button:hover { background: #f1f1eb }
@@ -338,10 +340,10 @@ dialog.viewer::backdrop { background: rgba(20, 22, 21, .72) }
   .bar nav a:not(.back) { display: none }
 }
 @media (prefers-reduced-motion: reduce) {
-  .scene .flow { animation: none }
+  .primer:not(.allow-motion) .flow { animation: none }
   * { transition-duration: 0s !important }
 }
 @media print {
-  .mast, .steps, .options, .cite-actions .button, dialog { display: none }
+  .mast, .auto-advance, .steps, .options, .cite-actions .button, dialog { display: none }
   .js .panel[hidden] { display: block !important }
 }
