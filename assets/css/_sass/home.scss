@@ -1,0 +1,54 @@
+/* Homepage: compact experience box and latest-posts box */
+.exp-box {
+  margin: 1.1em 0;
+  padding: 0.55em 1.1em 0.3em;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  background: #f8fafb;
+  border: 1px solid #dde7ec;
+  border-top: 4px solid $brand-color;
+  border-radius: 8px;
+
+  h4 {
+    margin: 0.3em 0 0.2em;
+    font-size: 1.05rem;
+    line-height: 1.5;
+  }
+
+  ul {
+    margin: 0 0 0.55em;
+    padding-left: 1.2em;
+  }
+
+  li {
+    margin-bottom: 0.2em;
+  }
+
+  p {
+    margin: 0.45em 0 0.55em;
+  }
+}
+
+.posts-box {
+  margin: 1em 0;
+  padding: 0.55em 1em;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  background: #fff8e1;
+  border-left: 4px solid #ff9800;
+}
+
+/* On phones the right-floated dates squeeze the titles; show each date as a small prefix instead */
+@include media-query($on-palm) {
+  .exp-box li > span:first-child,
+  .posts-box li > span:first-child {
+    float: none !important; /* the date spans carry an inline float */
+    font-size: 0.85em;
+    white-space: nowrap;
+
+    &::after {
+      content: "\00B7";
+      margin: 0 0.35em;
+    }
+  }
+}

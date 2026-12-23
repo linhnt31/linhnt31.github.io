@@ -22,14 +22,14 @@ I’m **Linh**, a final-year PhD candidate at [Trinity College Dublin](https://w
 
 My research focuses on **game-theoretic incentives** for **federated learning**, where [coopetitive](https://en.wikipedia.org/wiki/Coopetition) organizations such as hospitals or banks train a shared AI model while keeping their data local. [***R3T***](https://arxiv.org/abs/2503.07869) uses contracts to reward contributions during critical learning periods despite [information asymmetry](https://en.wikipedia.org/wiki/Information_asymmetry) about participants’ training capacity. [***CoCoGen+***]({{site.baseurl}}/publications/cocogen/) helps competitors decide how much synthetic data to generate and encourages cooperation by rewarding each organization for the value it adds. When an organization asks the model to forget its data, [***PDF***](https://arxiv.org/abs/2610.31786) uses training history to select which remaining participants should help with **federated unlearning**, and [***VeriFUL***](https://arxiv.org/abs/2510.00833) lets the departing organization verify the result.
 
-<div style="background:#f8fafb; border:1px solid #dde7ec; border-top:4px solid #2d84ac; border-radius:8px; padding:0.8em 1.3em 0.4em; margin:1.4em 0;" markdown="1">
+<div class="exp-box" markdown="1">
 
 #### <i class="fas fa-flask" style="color:#2d84ac;"></i>&nbsp; Research Experience
 
 - <span style="float:right; color:#777;">Jul–Sep 2026</span>**Research Intern**, [Montimage](https://www.montimage.com/), Paris, France<br><span style="color:#666; font-size:0.92em;">Client-level federated unlearning</span>
 - <span style="float:right; color:#777;">Jun–Sep 2025</span>**Research Intern**, [Delft University of Technology (TU Delft)](https://www.tudelft.nl/), Netherlands<br><span style="color:#666; font-size:0.92em;">Incentives for federated unlearning</span>
 
-As an undergraduate, I led research on software-defined networking, wireless sensor networks, deep learning for IoT, and blockchain data sharing. I contributed to projects funded by <a href="https://www.navercorp.com/">NAVER</a>, the <a href="https://www.apnic.foundation/">APNIC Foundation</a>, <a href="https://www.csiro.au/en/research/technology-space/data">CSIRO Data61</a>, and the <a href="https://www.motorolasolutions.com/en_us/foundation.html">Motorola Solutions Foundation</a>.
+As an undergraduate, I led research on software-defined networking, wireless sensor networks, deep learning for IoT, and blockchain data sharing from 2019 to 2023. I contributed to projects funded by <a href="https://www.navercorp.com/">NAVER</a>, the <a href="https://www.apnic.foundation/">APNIC Foundation</a>, <a href="https://www.csiro.au/en/research/technology-space/data">CSIRO Data61</a>, and the <a href="https://www.motorolasolutions.com/en_us/foundation.html">Motorola Solutions Foundation</a>.
 
 #### <i class="fas fa-briefcase" style="color:#2d84ac;"></i>&nbsp; Industry Experience
 
@@ -39,7 +39,7 @@ As an undergraduate, I led research on software-defined networking, wireless sen
 
 </div>
 
-<div style="background:#fff8e1; border-left:4px solid #ff9800; padding:0.8em 1em; margin:1em 0; font-size:0.92rem;">
+<div class="posts-box">
 <p style="margin:0 0 0.4em;"><i class="fas fa-bullhorn" style="color:#ff9800;"></i>&nbsp; <strong>Latest posts</strong><a href="{{site.baseurl}}/blog/" style="float:right; font-size:0.92em;">All posts &rarr;</a></p>
 <ul style="margin:0; padding-left:1.4em;">
 <li><span style="float:right; color:#777;">Nov 2026</span><a href="{{site.baseurl}}/blog/rebuttal_lessons_learned"><strong>Lessons learned from my rebuttals</strong></a> <span class="tag">Research tips</span></li>
