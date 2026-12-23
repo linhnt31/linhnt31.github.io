@@ -45,11 +45,11 @@
     {%- endif -%}
 
     {%- if site.researchgate -%}
-    <a title="{{ _locale_string_follow | replace: '[NAME]', 'ResearchGate' }}"
+    <a title="ResearchGate" aria-label="ResearchGate profile"
     class="social-button researchgate"
     href="https://www.researchgate.net/profile/{{ site.researchgate }}" itemprop="sameAs"
-    target="_blank">
-    <i class="fab fa-researchgate"></i>
+    target="_blank" rel="noopener">
+    <i class="fab fa-researchgate" aria-hidden="true"></i>
     </a>
     {%- endif -%}
 
