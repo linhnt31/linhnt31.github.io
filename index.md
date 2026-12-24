@@ -24,16 +24,12 @@ My research focuses on **game-theoretic incentives** for **federated learning**,
 
 <div class="exp-box" markdown="1">
 
-<div class="research-experience" markdown="1">
-
 #### <i class="fas fa-flask" style="color:#2d84ac;"></i>&nbsp; Research Experience
 
 - <span style="float:right; color:#777;">Jul–Sep 2026</span>**Research Intern**, [Montimage](https://www.montimage.com/), Paris, France<br><span style="color:#666; font-size:0.92em;">Client-level federated unlearning</span>
 - <span style="float:right; color:#777;">Jun–Sep 2025</span>**Research Intern**, [Delft University of Technology (TU Delft)](https://www.tudelft.nl/), Netherlands<br><span style="color:#666; font-size:0.92em;">Incentives for federated unlearning</span>
 
 As an undergraduate, I led research on software-defined networking, wireless sensor networks, deep learning for IoT, and blockchain data sharing from 2019 to 2023. I contributed to projects funded by <a href="https://www.navercorp.com/">NAVER</a>, the <a href="https://www.apnic.foundation/">APNIC Foundation</a>, <a href="https://www.csiro.au/en/research/technology-space/data">CSIRO Data61</a>, and the <a href="https://www.motorolasolutions.com/en_us/foundation.html">Motorola Solutions Foundation</a>.
-
-</div>
 
 #### <i class="fas fa-briefcase" style="color:#2d84ac;"></i>&nbsp; Industry Experience
 
