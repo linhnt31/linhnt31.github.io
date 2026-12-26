@@ -1,0 +1,32 @@
+{%- if page.path contains '_pages/research/' or page.path contains '_pages/blog/' -%}
+<!-- Visitor count at the end of each post. A browser counts once per post, and local
+     previews never count. The numbers live at abacus.jasoncameron.dev (free, no account);
+     if it is unreachable, the line stays hidden. -->
+<p class="view-count" hidden><i class="far fa-eye" aria-hidden="true"></i> Viewed by <span></span></p>
+<script>
+  (function () {
+    var line = document.querySelector('.view-count');
+    var key = 'linhnt31-github-io/{{ page.url | slugify }}';
+    var flag = 'viewed:' + key;
+    var isLocal = /^(localhost|127\.0\.0\.1|0\.0\.0\.0)$/.test(location.hostname);
+    var seen = false;
+    try { seen = !!localStorage.getItem(flag); } catch (e) { /* storage blocked */ }
+    var action = seen || isLocal ? 'get' : 'hit';
+
+    fetch('https://abacus.jasoncameron.dev/' + action + '/' + key)
+      .then(function (response) {
+        if (!response.ok) throw new Error('Counter returned ' + response.status);
+        return response.json();
+      })
+      .then(function (data) {
+        line.querySelector('span').textContent =
+          data.value.toLocaleString('en') + (data.value === 1 ? ' person' : ' people');
+        line.hidden = false;
+        if (action === 'hit') {
+          try { localStorage.setItem(flag, '1'); } catch (e) { /* storage blocked */ }
+        }
+      })
+      .catch(function () { /* leave the line hidden */ });
+  })();
+</script>
+{%- endif -%}

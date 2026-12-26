@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1400" height="760" viewBox="0 0 1400 760" role="img" aria-labelledby="title desc">
   <title id="title">LLM training pipeline with Direct Preference Optimization (DPO)</title>
-  <desc id="desc">Step 1: unlabeled text is used for self-supervised pre-training, mid-training, and long-context training, where the labels are the next tokens, producing a base model. Step 2: prompts and human-written responses form SFT data, and supervised fine-tuning computes the loss only on the response tokens, producing the SFT model pi_ref. Step 3: pi_ref samples two responses per prompt, a human or LLM judge picks the better one, and the resulting preference data (x, y_w, y_l) is used by DPO to train the aligned model pi_theta. pi_theta starts as a copy of pi_ref, and a frozen pi_ref is the reference in the DPO loss.</desc>
+  <desc id="desc">Step 1: unlabeled text is used for self-supervised pre-training, mid-training, and long-context training, where the labels are the next tokens, producing a base model. Step 2: prompts and human-written responses form SFT data, and supervised fine-tuning often computes the loss only on the response tokens, producing the SFT model pi_ref. Step 3: pi_ref samples two responses per prompt, a human or LLM judge picks the better one, and the resulting preference data (x, y_w, y_l) is used by DPO to train the aligned model pi_theta. pi_theta starts as a copy of pi_ref, and a frozen pi_ref is the reference in the DPO loss.</desc>
 
   <defs>
     <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
@@ -79,7 +79,7 @@
 
   <rect x="510" y="365" width="305" height="85" rx="9" class="datafill box"/>
   <text x="662" y="398" text-anchor="middle" class="label">SFT data (<tspan class="var">x</tspan>, <tspan class="var">y</tspan>)</text>
-  <text x="662" y="426" text-anchor="middle" class="small">loss only on the response tokens <tspan class="var">y</tspan></text>
+  <text x="662" y="426" text-anchor="middle" class="small">loss often only on response tokens <tspan class="var">y</tspan></text>
   <path d="M630 450 L630 516" class="arrow"/>
 
   <rect x="510" y="520" width="240" height="90" rx="9" class="s2fill box"/>

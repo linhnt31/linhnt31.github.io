@@ -7,6 +7,8 @@ published: true
 
 ## Technical things
 
+0. Linh Thanh Nguyen, "[How LLMs Work]({{site.baseurl}}/research/llm_systems)" (v1. December 2026)
+
 0. Linh Thanh Nguyen, "[How Transformer LLMs Work]({{site.baseurl}}/research/transformer_llms)" (v1. September 2026)
 
 0. Linh Thanh Nguyen, "[Retrieval-Augmented Generation (RAG): Embeddings and Semantic Search]({{site.baseurl}}/research/rag)" (v1. June 2026)

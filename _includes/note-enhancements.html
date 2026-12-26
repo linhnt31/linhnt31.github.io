@@ -1,0 +1,47 @@
+<!-- Study-note extras: GitHub-style callouts (> [!NOTE]) and ```mermaid diagrams.
+     kramdown supports neither. Pages that use neither are left untouched. -->
+<script>
+  (function () {
+    var labels = {
+      NOTE: 'Note',
+      TIP: 'Intuition',
+      IMPORTANT: 'Key idea',
+      WARNING: 'Trade-off',
+      CAUTION: 'Failure mode'
+    };
+
+    document.querySelectorAll('article blockquote').forEach(function (quote) {
+      var first = quote.querySelector('p');
+      var text = first && first.firstChild;
+      if (!text || text.nodeType !== Node.TEXT_NODE) return;
+
+      var match = text.nodeValue.match(/^\s*\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*/);
+      if (!match) return;
+
+      text.nodeValue = text.nodeValue.slice(match[0].length);
+      if (!first.textContent.trim() && !first.children.length) first.remove();
+
+      var title = document.createElement('p');
+      title.className = 'callout-title';
+      title.textContent = labels[match[1]];
+      quote.insertBefore(title, quote.firstChild);
+      quote.classList.add('callout', 'callout-' + match[1].toLowerCase());
+      quote.closest('article').classList.add('study-note');
+    });
+  })();
+</script>
+<script type="module">
+  const blocks = document.querySelectorAll('article code.language-mermaid, article .language-mermaid code');
+  if (blocks.length) {
+    const nodes = [...blocks].map((code) => {
+      const div = document.createElement('div');
+      div.className = 'mermaid';
+      div.textContent = code.textContent;
+      (code.closest('div.language-mermaid') || code.closest('pre')).replaceWith(div);
+      return div;
+    });
+    const { default: mermaid } = await import('https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs');
+    mermaid.initialize({ startOnLoad: false, theme: 'neutral', flowchart: { htmlLabels: true } });
+    await mermaid.run({ nodes });
+  }
+</script>

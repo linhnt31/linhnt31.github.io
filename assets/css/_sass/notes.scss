@@ -1,0 +1,115 @@
+/* Study notes: callouts, diagrams, and collapsible derivations */
+
+/* Callouts are written as GitHub alerts (> [!NOTE]) and tagged by note-enhancements.html */
+.callout {
+  margin: 1.2em 0;
+  padding: 0.7em 1em;
+  border-left: 4px solid;
+  border-radius: 4px;
+  font-family: $base-font-family;
+  font-size: 0.95em;
+  font-style: normal;
+  color: $text-color;
+
+  p,
+  ul {
+    margin: 0.3em 0;
+  }
+
+  .callout-title {
+    margin: 0;
+    font-size: 0.85em;
+    font-weight: 600;
+  }
+}
+
+@mixin callout($name, $fill, $stroke) {
+  .callout-#{$name} {
+    background: $fill;
+    border-color: $stroke;
+
+    .callout-title {
+      color: $stroke;
+    }
+  }
+}
+
+@include callout("note", #eff6ff, #2563eb);
+@include callout("tip", #f0fdf4, #15803d);
+@include callout("important", #f5f3ff, #7c3aed);
+@include callout("warning", #fffbeb, #b45309);
+@include callout("caution", #fef2f2, #dc2626);
+
+/* Diagrams scroll sideways on narrow screens instead of shrinking until unreadable */
+.mermaid {
+  margin: 1.2em 0;
+  text-align: center;
+  overflow-x: auto;
+
+  svg {
+    min-width: 640px;
+  }
+}
+
+/* Added by note-enhancements.html to pages that use callouts, so older notes keep their look */
+.study-note {
+  table {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    margin: 1.2em 0;
+    overflow-x: auto;
+    border-collapse: collapse;
+    font-size: 0.95em;
+    line-height: 1.55;
+  }
+
+  th,
+  td {
+    padding: 0.45em 0.8em;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  th {
+    border-bottom: 2px solid #cbd5e1;
+  }
+
+  .MathJax_Display {
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  /* MathJax lays out equation tags with its own table */
+  .MathJax_Display table {
+    display: table;
+  }
+}
+
+mark {
+  padding: 0 0.2em;
+  border-radius: 3px;
+  background: #fef08a;
+  color: #111;
+}
+
+/* Visitor count at the end of a post (view-counter.html) */
+.view-count {
+  margin-top: 2em;
+  font-size: $small-font-size;
+  color: #666;
+  text-align: center;
+}
+
+details.derivation {
+  margin: 1.2em 0;
+  padding: 0.6em 1em;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+
+  > summary {
+    cursor: pointer;
+    font-weight: 600;
+  }
+}

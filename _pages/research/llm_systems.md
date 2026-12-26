@@ -7,299 +7,482 @@ published: true
 
 # How LLMs Work
 
-This note is inspired by [Stanford CME295 Transformers & LLMs | Autumn 2026 course](https://cme295.stanford.edu/syllabus/). The RL discussion also draws on Guo and Dou's lecture on PPO, GRPO, and DAPO [^16].
+## TL;DR
 
-You can refer to my previous post on <a href="{{site.baseurl}}/research/transformer_llms"><strong>How Transformer LLMs Work</strong></a> to understand more about Transformers, its concepts, and variants.
+- **Training** turns next-token prediction into useful behavior: pre-training adds knowledge, fine-tuning adds format, and preference tuning or RL optimizes for a chosen goal.
+- **Systems** work is mostly about memory. FlashAttention, sharding, and KV caching all change what a GPU has to store, move, or recompute.
+- **Agents** are a model plus a harness: retrieval supplies facts, tools supply actions, and the harness runs the loop.
 
-## 1. LLM Training
+> [!NOTE]
+> These notes follow [Stanford CME295](https://cme295.stanford.edu/syllabus/) (Autumn 2026). The RL part also draws on Guo and Dou's lecture [^16]. For attention, RoPE, and model architecture, start with [How Transformer LLMs Work]({{ site.baseurl }}/research/transformer_llms). Results come from the cited papers; the only code tested here is the NumPy snippet in 3.1.
 
+## Why It Matters
 
+A model trained only to predict the next token continues your text; it does not try to help you. Each part of this post closes one gap:
 
-### 1.1. Pre-training
+| Gap | What closes it | Section |
+| --- | --- | --- |
+| Continues text instead of answering | Fine-tuning and preference tuning | [1. Training](#training) |
+| Imitates examples instead of optimizing results | Reinforcement learning | [2. RL](#rl) |
+| Too large and slow to train and serve cheaply | Memory-aware systems | [3. Systems](#systems) |
+| Has outdated knowledge and cannot act | Retrieval, tools, and a harness | [4. Agents](#agents) |
 
-- In traditional ML, we will train the model from scratch given a learning task.
+## 1. Training: From Raw Text to a Helpful Model {#training}
 
-    + Then, we have **transfer learning**, which trains a big model and re-use it for another task.
-
-- **LLM training (for a decoder)**: Pre-training -> Mid-training -> Long-context training
-
-    + ***Pre-training***: train the LLM to learn patterns of language and code by predicting the next token. Training is measured by cross-entropy loss, often reported as bits-per-byte (BPB), a tokenizer-agnostic metric.
-
-        + *Mid-training*: aims to inject more (*curated*) targeted *high-quality* data aligned with some tasks/use cases.
-
-        + *Long-context training*: pre-training typically uses sequences of only a few thousand tokens (e.g., 4K–8K), but many use cases need inputs of tens of thousands of tokens or more. This stage continues training on long documents to extend the context window (e.g., to 128K) and teach the model to use information across long distances. A common technique is to adjust RoPE (e.g., increasing its base frequency [^1] or interpolating positions [^2]) so that positional encodings generalize to longer sequences.
-
-        > All three stages are **self-supervised**: the labels are simply the next tokens in the data itself, so no human annotation is needed. After these stages, we get a **base model**. It treats any input as the beginning of a document and generates what would most likely come next in a document like those in its training data. It has broad knowledge but does not treat the input as a request to respond to, which is what fine-tuning addresses.
-
-### 1.2. Supervised fine-tuning (SFT)
-
-- **SFT** changes the model behavior by **updating its weights** on labeled examples, unlike prompting, which changes behavior without touching the weights.
-
-    + *Strategy*: 
-
-        + Collect input/output pairs that demonstrate the desired behavior (aka SFT data), formatted with a chat template that marks each role (e.g., user vs. assistant).
-
-        + Train with the same next-token prediction objective *on the full sequence (prompt + response)*, but *compute the loss only on the response tokens*. The model still reads the prompt as context, but it is not graded on predicting the prompt's tokens, since at inference time the user writes the prompt and the model only needs to write the response.
-
-        + Special case: *instruction tuning*, where the inputs are natural-language instructions covering many diverse tasks, so the model learns to follow instructions in general rather than to solve one task. For chat LLMs, the two terms are often used interchangeably.
-
-- *Challenges*: a) data quality matters, b) the model may generalize poorly to prompts unlike those in the SFT data, c) full fine-tuning is memory-hungry, since gradients and optimizer states must be stored for every parameter (this motivates LoRA below), d) *catastrophic forgetting*: the model can lose some general abilities learned in pre-training.
-
-**From demonstrations to feedback.** SFT trains on reference prefixes; generation uses the model's own earlier tokens, so mistakes can lead to unfamiliar prefixes and compound (*exposure bias*). On-policy RL learns from self-generated attempts and directly optimizes the chosen reward [^16].
-
-### 1.3. Parameter-efficient fine-tuning with LoRA
-
-- **LoRA (Low-Rank Adaptation)** [^3] fine-tunes only a small fraction of the parameters and often performs close to full fine-tuning. It **freezes** the pre-trained weights and learns only a low-rank **update** to them, rather than approximating the weight matrix itself.
-
-    > In practice, it is recommended to apply LoRA to the FFN (MLP) layers of the Transformer, or to all linear layers. The original LoRA paper applied it only to the attention projections ($W^Q$ and $W^V$), but later work found that attention-only LoRA underperforms [^4] [^5].
-
-- *Formulation*: for a pre-trained weight matrix $W_0 \in \mathbb{R}^{d \times k}$, full fine-tuning learns an update $\Delta W$ of the same size. LoRA instead factorizes the update into the product of two small matrices:
-
-    $$W = W_0 + \Delta W = W_0 + \frac{\alpha}{r} BA, \qquad B \in \mathbb{R}^{d \times r},\; A \in \mathbb{R}^{r \times k},\; r \ll \min(d, k)$$
-
-    so the forward pass for an input $x$ becomes
-
-    $$h = W_0 x + \frac{\alpha}{r} BAx$$
-
-    where $W_0$ is frozen, only $A$ and $B$ are trained, $r$ is the rank, and $\alpha$ is a scaling hyperparameter.
-
-- *Initialization*: $A$ is initialized randomly and $B = 0$, so $\Delta W = BA = 0$ at the start and training begins exactly from the pre-trained model.
-
-- *Parameter savings*: the update needs $r(d + k)$ trainable parameters instead of $dk$. For example, with $d = k = 4096$ and $r = 8$, that is $65{,}536$ instead of $16{,}777{,}216$ parameters (about $0.4\%$). Since gradients and optimizer states are stored only for $A$ and $B$, training memory drops sharply.
-
-- *No inference overhead*: after training, the update can be merged into the weights, $W = W_0 + \frac{\alpha}{r} BA$, so the fine-tuned model has the same size and speed as the original.
-
-- *Why it works*: the LoRA paper hypothesizes that the weight change needed to adapt a pre-trained model has a low "intrinsic rank", so a rank-$r$ update captures most of it.
-
-- *Trade-off*: on tasks that require learning a lot of new knowledge (e.g., large-scale code or math training), LoRA can underperform full fine-tuning. In return, it tends to forget less of what the model learned in pre-training [^6].
-
-### 1.4. Preference Tuning
+> [!TIP]
+> Pre-training teaches the model what text looks like. SFT shows it what a good answer looks like. Preference tuning teaches it which of two answers is better.
 
 ![LLM training pipeline: self-supervised pre-training produces a base model, supervised fine-tuning produces the SFT model, and DPO uses preference data sampled from the SFT model to produce the aligned model]({{ site.baseurl }}/assets/images/Research/llm-training-pipeline-dpo.svg)
 
-- **Idea**: SFT shows the model *what* to do by imitating example responses, while preference tuning shapes *how* it behaves by learning from comparisons between better and worse responses. This steers its responses toward being helpful, polite, safe, and high-quality [^7].
+*One common recipe. Stage order, loss masking, and the source of the preference pairs vary between models.*
 
-    + *Advantages*: a) comparing is easier than generating: judging that response A is better than B is faster and more consistent for annotators than writing an ideal response from scratch, as SFT requires, b) annotators do not need to write high-quality responses themselves, which is costly and hard to scale, c) the responses come from the model itself, so the feedback targets the mistakes the model actually makes.
+### 1.1. Pre-training
 
-    + *How to get the preference data*: given a prompt $x$ and a response $y$, feedback can be collected in three formats:
+The model learns to predict the next token with a cross-entropy loss, often reported as **bits-per-byte (BPB)** so that models with different tokenizers can be compared. A typical pipeline has three phases, all **self-supervised**: the labels are the next tokens in the data, so nobody has to annotate anything.
 
-        + *Pointwise*: each response is judged on its own, giving $(x, y, s)$, where $s$ is a score (e.g., a 1–7 rating) or a binary label (e.g., thumbs up/down). It is simple to collect, but absolute scores are noisy because each annotator calibrates them differently. Some methods, such as KTO [^9], train directly on binary labels.
+| Phase | Data | Purpose |
+| --- | --- | --- |
+| **Pre-training** | Broad text and code, in shorter sequences (e.g., 8K tokens for Llama 3) | Learn general patterns and knowledge |
+| **Mid-training** | Smaller, curated, high-quality sets | Shift the model toward target tasks |
+| **Long-context training** | Long documents | Extend the window (e.g., to 128K), often by raising RoPE's base frequency [^1] or interpolating positions [^2] |
 
-        + *Pairwise*: two responses to the same prompt are compared, giving $(x, y_w, y_l)$, where $y_w \succ y_l$ means $y_w$ (the *chosen* response) is preferred over $y_l$ (the *rejected* response). This is the most common format and the one used by RLHF and DPO.
+The order and sequence lengths vary by model. Llama 3, for example, extended its context to 128K tokens first and upsampled its highest-quality data at the very end [^29].
 
-        + *Listwise*: $K$ responses to the same prompt are ranked, $y_1 \succ y_2 \succ \dots \succ y_K$. A ranking can be split into $\binom{K}{2} = K(K-1)/2$ pairs, so one annotation yields many pairwise comparisons. For example, InstructGPT had annotators rank between 4 and 9 responses per prompt [^10].
+The result is a **base model**. It has broad knowledge, but it treats your input as <mark>the start of a document, not a request</mark>.
 
-    + *Challenges*: a) preference labels are noisy, since annotators often disagree on which response is better, b) the labels can carry biases, such as favoring longer or more confident-sounding responses, c) the labels cover only the responses in the dataset. As the model trains, it produces new responses that no one has labeled, and asking humans to judge each one is impractical. This motivates RLHF below, which trains a *reward model* on the preference data to stand in for human judgment and score any new response.
+### 1.2. Supervised fine-tuning (SFT)
 
-- **Preference Tuning Strategies**
+SFT updates the weights on prompt–response pairs, formatted with a chat template that marks each role. The objective is still next-token prediction. In a common setup, **the loss covers only the response tokens**: the model reads the prompt as context but is not graded on it, because at inference time the user writes the prompt. The loss can also cover the full sequence [^30].
 
-    + ***Reinforcement Learning from Human Feedback (RLHF)***: the standard pipeline starts with an SFT model, then aligns it with human preferences in two stages [^10].
+**Instruction tuning** is SFT on instructions that span many tasks, so the model learns to follow instructions in general. For chat models, the two terms are often used interchangeably.
 
-        + **Step 1 (Reward modelling)**: train a separate *reward model* on human *pairwise preference data*. After this step, we will know what response is good or bad.
+> [!WARNING]
+> - **Data-bound:** quality matters, and prompts unlike the training set may be handled poorly.
+> - **Forgetting:** some general abilities can be lost (*catastrophic forgetting*).
+> - **Exposure bias:** SFT trains on reference prefixes, but generation continues from the model's own tokens, so early mistakes can compound. On-policy RL trains on the model's own attempts instead [^16].
+> - **Memory:** full fine-tuning stores gradients and optimizer states for every parameter, which motivates LoRA.
 
-            + *Reward model*: can be a LLM with classification head, or encoder-only (e.g., BERT).
-            
-            + *Training data*: comparisons $(x, y_w, y_l)$, where humans prefer response $y_w$ over $y_l$ for the same prompt $x$.
+### 1.3. LoRA: fine-tuning with few parameters
 
-            + *Input when scoring*: a prompt-response pair $(x, y)$.
+**LoRA** [^3] freezes the pre-trained weights $W_0$ and learns only a small, low-rank *update*:
 
-            + *Output*: a scalar reward $r(x, y)$ reflecting predicted human preference. Training encourages $r(x, y_w) > r(x, y_l)$.
+$$W = W_0 + \frac{\alpha}{r} BA, \qquad B \in \mathbb{R}^{d \times r},\; A \in \mathbb{R}^{r \times k},\; r \ll \min(d, k)$$
 
-        + **Step 2 (Reinforcement learning)**: starting from the SFT model, fine-tune the LLM (the *policy* $\pi_\theta$) with an RL algorithm such as *Proximal Policy Optimization (PPO)*. The objective is to maximize the reward while staying close to a frozen copy of the SFT model, $\pi_{\text{ref}}$:
+Here $r$ is the rank and $\alpha$ is a scaling hyperparameter. The paper's hypothesis is that adapting a pre-trained model needs a change of low "intrinsic rank", so a small $r$ captures most of it.
 
-            $$\max_{\theta} \; \mathbb{E}_{x \sim \mathcal{D}} \left[ \mathbb{E}_{y \sim \pi_\theta(\cdot \mid x)} \big[ r_\phi(x, y) \big] - \beta \, \mathbb{D}_{\text{KL}}\big[ \pi_\theta(\cdot \mid x) \,\|\, \pi_{\text{ref}}(\cdot \mid x) \big] \right]$$
+- **Cheap to train:** $r(d + k)$ parameters instead of $dk$. With $d = k = 4096$ and $r = 8$, that is 65,536 instead of 16,777,216, or about 0.4%.
+- **Safe start:** $A$ is random and $B = 0$, so training begins exactly at the pre-trained model.
+- **No inference cost:** the update can be merged into $W_0$ after training.
+- **Where to apply it:** the FFN layers or all linear layers. The original paper adapted only the attention projections, which later work found weaker [^4] [^5].
+- **Trade-off:** it can trail full fine-tuning when there is a lot of new knowledge to learn, but it tends to forget less [^6].
 
-            where $r_\phi$ is the reward model from Step 1 and $\beta$ controls how strongly the policy is kept close to $\pi_{\text{ref}}$.
+### 1.4. Preference tuning
 
-            + *Reward term*: repeatedly sample responses $y$ from the current policy for prompts $x$, score them with the reward model (whose weights stay frozen), and update the policy so that higher-reward responses become more likely.
+SFT teaches by example; preference tuning teaches by **comparison** [^7]. Judging that A is better than B is faster and more consistent than writing an ideal answer. The compared answers often come from the model itself, so the feedback targets its real mistakes.
 
-            + *KL penalty*: keeps the policy close to $\pi_{\text{ref}}$. Without it, the policy can exploit flaws in the imperfect reward model (*reward hacking*), producing responses that score high but are not actually better, or drifting into unnatural text.
+| Feedback format | Data | Notes |
+| --- | --- | --- |
+| **Pointwise** | $(x, y, s)$: one response and a score or thumbs up/down | Easy to collect, but raters calibrate scores differently. KTO [^9] trains on binary labels. |
+| **Pairwise** | $(x, y_w, y_l)$: chosen and rejected responses | The most common format, used by RLHF and DPO. |
+| **Listwise** | $y_1 \succ y_2 \succ \dots \succ y_K$ | One ranking yields $K(K-1)/2$ pairs. InstructGPT ranked 4–9 responses per prompt [^10]. |
 
-    + ***Direct Preference Optimization (DPO)*** [^8]: skips the separate reward model and the RL loop, and instead fine-tunes the SFT model directly on the preference pairs $(x, y_w, y_l)$ in a *supervised-learning* manner.
+There are two main ways to use this data.
 
-### 1.5. Reasoning
+**RLHF** [^10] has two steps. First, train a **reward model** $r_\phi(x, y)$ so that $r_\phi(x, y_w) > r_\phi(x, y_l)$; it is usually an LLM or encoder with a scalar output. Then use RL, such as PPO, to maximize that reward while staying close to $\pi_{\text{ref}}$, a frozen copy of the SFT model. The weight $\beta$ sets how close:
 
-- **Goal:** improve success on tasks requiring multiple reasoning steps, such as math and code.
-- **SFT route:** learn from worked solutions, often written as a *chain of thought (CoT)*.
-- **RLVR route:** generate candidate solutions and reward verifiable success. A correct final answer can be scored without annotating every intermediate step [^11]. Section 2 explains how PPO and GRPO turn these scores into policy updates.
+$$\max_{\theta} \; \mathbb{E}_{x \sim \mathcal{D}} \Big[ \mathbb{E}_{y \sim \pi_\theta(\cdot \mid x)} \big[ r_\phi(x, y) \big] - \beta \, D_{\text{KL}}\big( \pi_\theta(\cdot \mid x) \,\Vert\, \pi_{\text{ref}}(\cdot \mid x) \big) \Big]$$
 
-### 1.6. Distillation
+RLHF needs the reward model because labels cover only the responses that were collected. As the policy changes, it writes new ones, and asking humans to judge each of them is impractical.
 
-- Idea: Fix the model behavior (student) with a stronger model's outputs (teacher).
+**DPO** [^8] trains no *separate* reward model and needs no RL loop. It treats each pair as a classification problem: raise the log-probability of $y_w$ relative to $y_l$, with both measured against the reference policy:
 
-- On-policy self-distillation:
+$$L_{\text{DPO}}(\theta) = -\mathbb{E}_{(x, y_w, y_l) \sim \mathcal{D}} \left[ \log \sigma \left( \beta \log \frac{\pi_\theta(y_w \mid x)}{\pi_{\text{ref}}(y_w \mid x)} - \beta \log \frac{\pi_\theta(y_l \mid x)}{\pi_{\text{ref}}(y_l \mid x)} \right) \right]$$
 
-- Multi-teacher on-policy distillation:
+Here $\sigma$ is the logistic function, and the scaled log-ratios act as an *implicit* reward. The pairs can be sampled from the SFT model, as in the figure, or come from an existing dataset.
 
-## 2. Reinforcement Learning (RL) with LLMs
+> [!CAUTION]
+> **Reward hacking.** A reward model is an imperfect stand-in for people. Without the KL penalty, the policy can find answers that score well but are not better. Labels are also noisy and can favor long or confident-sounding answers.
 
-**Training loop:** sample responses, score them, estimate advantages, update the policy, and repeat. A sampled response is often called a *rollout*. For a prompt $x$ and response $y = (a_1, \dots, a_T)$:
+### 1.5. Reasoning and distillation
 
-- **State** $s_t = (x, a_{<t})$: the prompt and tokens generated so far.
-- **Action** $a_t$: the next token.
-- **Policy** $\pi_\theta(a_t \mid s_t)$: the LLM's next-token distribution, controlled by weights $\theta$.
-- **Reward** $R(x,y)$: a score for the response. Here we start with a reward given at the end of generation.
+**Reasoning** training targets multi-step tasks such as math and code. There are two routes:
 
-### 2.1. Types of reward
+- **SFT:** learn from worked solutions, often written as a *chain of thought*.
+- **RL with verifiable rewards:** generate solutions and reward the ones that check out. A correct final answer is enough; no one has to annotate each step [^11].
+
+**Distillation** trains a student model to match a stronger teacher's outputs. Section [2.6](#on-policy-distillation) covers the on-policy version.
+
+## 2. Reinforcement Learning with LLMs {#rl}
+
+> [!TIP]
+> Let the model answer, score the answer, then make better-than-expected answers more likely and worse ones less likely.
+
+```mermaid
+flowchart LR
+    P["Prompt x"]:::state --> L["LLM policy<br/>samples response y"]:::llm
+    L --> R["Score y: reward<br/>model or verifier"]:::tool
+    R --> D{"Compare with<br/>baseline"}:::decision
+    D -- "better: raise probability" --> U["Update<br/>policy"]:::llm
+    D -- "equal: no direct push" --> U
+    D -- "worse: lower probability" --> U
+    U -. "sample again" .-> L
+    classDef state fill:#dbeafe,stroke:#2563eb,color:#111
+    classDef llm fill:#ede9fe,stroke:#7c3aed,color:#111
+    classDef tool fill:#dcfce7,stroke:#16a34a,color:#111
+    classDef decision fill:#fef3c7,stroke:#d97706,color:#111
+```
+
+| RL term | In an LLM |
+| --- | --- |
+| **State** $s_t = (x, a_{<t})$ | The prompt and the tokens generated so far |
+| **Action** $a_t$ | The next token |
+| **Policy** $\pi_\theta(a_t \mid s_t)$ | The model's next-token distribution, with weights $\theta$ |
+| **Reward** $R(x, y)$ | A score for the full response $y = (a_1, \dots, a_T)$ |
+| **Rollout** | One sampled response |
+
+### 2.1. Where rewards come from
 
 | Approach | Reward source | Example |
 | --- | --- | --- |
-| **RLHF**: RL from human feedback | A reward model trained on human preferences [^10] | Which response is more helpful? |
-| **RLVR**: RL with verifiable rewards | An automatic correctness checker [^11] | Does the answer match the solution, or does the code pass tests? |
+| **RLHF** (human feedback) | A reward model trained on preferences [^10] | Which response is more helpful? |
+| **RLVR** (verifiable rewards) | An automatic checker [^11] | Does the code pass its tests? |
 
-The **Bradley-Terry model** converts reward-score differences into pairwise preference probabilities to train a reward model. Reward sources can be combined, and either can be used with PPO or GRPO.
+Reward models are commonly trained with the **Bradley-Terry model**, which turns the difference between two scores into the probability that one response is preferred. Either source works with PPO or GRPO, and they can be combined.
 
 ### 2.2. Policy gradients
 
-Ignoring regularization, maximize expected reward over training prompts $x \sim \mathcal{D}$ and sampled responses:
+The goal is to maximize the expected reward over prompts and sampled responses:
 
 $$J(\theta) = \mathbb{E}_{x \sim \mathcal{D},\, y \sim \pi_\theta(\cdot \mid x)}[R(x,y)]$$
-
-**Fix one prompt first.** To avoid two expectations at once, consider a single prompt $x$. Write $p_y = \pi_\theta(y \mid x)$ for the probability of response $y$, and $r_y = R(x,y)$ for its reward. The probabilities depend on the weights $\theta$; the reward function stays fixed.
-
-**1. Expected reward is a weighted average.** For this prompt:
-
-$$J_x(\theta) = \sum_y p_y r_y$$
-
-Here $\sum_y$ means "add over all possible responses." Each reward is weighted by how often the model would produce that response.
-
-**2. Differentiate the probabilities.** For a given response, its reward $r_y$ is constant, so:
-
-$$\nabla_\theta J_x(\theta) = \sum_y r_y \nabla_\theta p_y$$
-
-This says: changing the probability of a response changes expected reward in proportion to that response's reward.
-
-**3. Put the probability back into the sum.** We want a probability-weighted average so we can estimate it by sampling. For $p_y > 0$, multiply and divide each term by $p_y$:
-
-$$r_y \nabla_\theta p_y = p_y r_y \frac{\nabla_\theta p_y}{p_y} = p_y r_y \nabla_\theta \log p_y$$
-
-The first equality inserts $p_y/p_y = 1$. The second uses the calculus rule $\nabla_\theta \log p_y = (\nabla_\theta p_y)/p_y$. **This is where the log comes from.**
-
-**4. Read the sum as an expectation.** Summing the result gives $\sum_y p_y[r_y \nabla_\theta \log p_y]$. This has the form *probability times quantity, summed over outcomes*: exactly the definition of an expectation.
-
-$$\nabla_\theta J_x(\theta) = \mathbb{E}_{y \sim p}\left[r_y \nabla_\theta \log p_y\right]$$
-
-We can now sample responses from the model and average their reward-weighted log-probability gradients [^18]. Averaging these per-prompt gradients over training prompts gives $\nabla_\theta J(\theta)$. The objective remains expected reward, and the reward checker need not be differentiable.
-
-**A two-response example.** In this toy model, let $\theta$ itself be the probability of a correct response. The only other response is incorrect, with probability $1-\theta$. Their rewards are $1$ and $0$, so $J_x(\theta)=\theta$ and its derivative is $1$.
-
-At $\theta=0.25$, the correct response's log derivative is $\frac{d}{d\theta}\log\theta = 1/\theta = 4$:
-
-| Response | Sampling probability | Reward | Reward times log derivative |
-| --- | --- | --- | --- |
-| Correct | $0.25$ | $1$ | $1 \times 4 = 4$ |
-| Incorrect | $0.75$ | $0$ | $0$ |
-
-The expected sampled gradient is therefore:
-
-$$0.25 \times 4 + 0.75 \times 0 = 1$$
-
-This matches the derivative of $J_x(\theta)=\theta$: the correct response appears one quarter of the time, but contributes $4$ when sampled.
-
-**For an autoregressive LLM, the log turns the response probability's product into a sum:**
-
-$$
-\begin{aligned}
-\pi_\theta(y \mid x) &= \prod_{t=1}^{T} \pi_\theta(a_t \mid s_t), \\
-\log \pi_\theta(y \mid x) &= \sum_{t=1}^{T} \log \pi_\theta(a_t \mid s_t).
-\end{aligned}
-$$
-
-Substituting gives the token-level form of the policy gradient:
-
-$$\nabla_\theta J(\theta) = \mathbb{E}_{x,y}\left[R(x,y) \sum_{t=1}^{T} \nabla_\theta \log \pi_\theta(a_t \mid s_t)\right]$$
-
-For $N$ independent prompt-response samples, the **Monte Carlo estimate** is $\hat{g} = \frac{1}{N}\sum_{i=1}^{N}g_i$, where $g_i = R_i \nabla_\theta \log \pi_\theta(y_i \mid x_i)$ and $R_i = R(x_i,y_i)$.
 
 ![Expectation in RL: the general case takes the expected trajectory reward under the policy, while for LLMs it takes the expected reward of a response sampled from the LLM for a prompt drawn from the training prompts]({{ site.baseurl }}/assets/images/Research/rl-expectation-general-vs-llm.png)
 
 *Source: Stanford CS 224R: Deep Reinforcement Learning.*
 
-Four challenges motivate more practical algorithms:
+Its gradient can be estimated by sampling [^18]:
 
-- **High variance:** both rewards and sampled token choices make $g_i$ noisy. For independent, identically distributed samples with finite variance, $\operatorname{Cov}(\hat{g}) = \operatorname{Cov}(g_i)/N$. Standard errors shrink as $1/\sqrt{N}$, so halving them requires four times as many rollouts. A suitable baseline can reduce variance [^13].
+$$\nabla_\theta J(\theta) = \mathbb{E}_{x,y}\left[R(x,y) \sum_{t=1}^{T} \nabla_\theta \log \pi_\theta(a_t \mid s_t)\right]$$
 
-- **Sparse credit:** every token term $R(x,y)\nabla_\theta \log \pi_\theta(a_t \mid s_t)$ shares the same final reward. If $R(x,y)=0$, all these terms vanish for that rollout, including useful early steps. The estimator is unbiased, but one final score does not label each step's contribution.
+In words: <mark>weight the gradient of every token's log-probability by the response's reward</mark>. A positive reward pushes the response's probability up, a negative one pushes it down, and a zero reward adds nothing directly. The reward is only a multiplier, so the checker does not need to be differentiable.
 
-- **Expensive sampling:** because $a_t \sim \pi_\theta(\cdot \mid x,a_{<t})$, a response of length $T$ needs $T$ dependent decoding steps; responses can still be batched. After an update, generally $\pi_{\theta_{\text{old}}} \neq \pi_\theta$, so reusing old responses requires distribution correction rather than treating them as fresh on-policy samples [^12].
+<details class="derivation" markdown="1">
+<summary>Derivation: where the log comes from</summary>
 
-- **Unstable updates:** plain gradient ascent uses $\theta' = \theta + \eta\hat{g}$, where $\eta$ is the learning rate. This step imposes no explicit bound on $D_{\text{KL}}\big(\pi_\theta(\cdot \mid s_t)\,\|\,\pi_{\theta'}(\cdot \mid s_t)\big)$. Large policy shifts can hurt expected reward, motivating PPO's more conservative objective [^12].
+Fix one prompt $x$. Let $p_y = \pi_\theta(y \mid x)$ be the probability of response $y$ and $r_y = R(x,y)$ its reward. Only $p_y$ depends on $\theta$.
 
-### 2.3. Proximal Policy Optimization (PPO)
+**1. Expected reward is a weighted average** over all possible responses:
 
-PPO [^12] reduces gradient variance with an advantage baseline and enables batch reuse while discouraging excessive policy changes.
+$$J_x(\theta) = \sum_y p_y r_y$$
 
-**Advantage compares what happened with what was expected.** A learned **value function** (or *critic*) $V_\psi(s_t)$ predicts the remaining reward from the current prefix. Conceptually, $\hat{A}_t \approx G_t - V_\psi(s_t)$: the sampled return $G_t$ minus that prediction. Subtracting a baseline reduces gradient variance; **Generalized Advantage Estimation (GAE)** refines the estimate to balance bias and variance [^13].
+**2. Differentiate.** Rewards are constants, so only the probabilities change:
 
-For example, a return of $1$ gives an estimated advantage of $0.8$ when the critic expected $0.2$, but only $0.1$ when it expected $0.9$.
+$$\nabla_\theta J_x(\theta) = \sum_y r_y \nabla_\theta p_y$$
 
-**Reuse expensive generations.** Collect responses with a snapshot $\pi_{\text{old}}$, then hold it fixed during several updates. As the policy changes, those responses come from an older distribution. The **importance ratio** accounts for the change in each sampled action's probability:
+**3. Put the probability back.** Sampling needs a probability-weighted sum, so multiply and divide by $p_y$, then use the rule $\nabla_\theta \log p_y = (\nabla_\theta p_y)/p_y$:
+
+$$r_y \nabla_\theta p_y = p_y r_y \frac{\nabla_\theta p_y}{p_y} = p_y r_y \nabla_\theta \log p_y$$
+
+**4. Read the sum as an expectation:**
+
+$$\nabla_\theta J_x(\theta) = \mathbb{E}_{y \sim p}\left[r_y \nabla_\theta \log p_y\right]$$
+
+**5. Split into tokens.** A response's probability is a product over tokens, and the log turns it into a sum:
+
+$$\log \pi_\theta(y \mid x) = \log \prod_{t=1}^{T} \pi_\theta(a_t \mid s_t) = \sum_{t=1}^{T} \log \pi_\theta(a_t \mid s_t)$$
+
+Averaging over training prompts gives $\nabla_\theta J(\theta)$.
+
+**Check with two responses.** Let $\theta$ itself be the probability of the correct response (reward 1); the other response has reward 0. Then $J_x(\theta) = \theta$, whose derivative is 1. At $\theta = 0.25$, the correct response has log derivative $1/\theta = 4$, so the expected sampled gradient is $0.25 \times 4 + 0.75 \times 0 = 1$. The two agree.
+
+</details>
+
+In practice, we average $N$ sampled gradients $g_i = R_i \nabla_\theta \log \pi_\theta(y_i \mid x_i)$. That plain estimator has four problems, which motivate the methods below:
+
+| Problem | Why it happens |
+| --- | --- |
+| **High variance** | Rewards and sampled tokens are both noisy. Error shrinks as $1/\sqrt{N}$, so halving it takes four times as many rollouts. |
+| **Sparse credit** | Every token shares one final reward. If it is 0, the response adds no gradient, even if its early steps were useful. |
+| **Expensive sampling** | A response of $T$ tokens needs $T$ sequential decoding steps, and old samples no longer match the updated policy. |
+| **Unstable updates** | A plain gradient step does not limit how far the policy moves. |
+
+### 2.3. PPO: compare with a baseline, then limit the step
+
+**Proximal Policy Optimization** [^12] combines three ideas.
+
+**1. Advantage.** A learned **critic** $V_\psi(s_t)$ predicts the remaining reward. The advantage is what happened minus what was expected, $\hat A_t \approx G_t - V_{\psi}(s_t)$, where $G_t$ is the sampled return. A return of 1 is worth 0.8 if the critic expected 0.2, but only 0.1 if it expected 0.9. Subtracting this baseline reduces variance, and **GAE** tunes the bias–variance balance [^13].
+
+**2. Reuse.** Generation is expensive, so PPO takes several updates per batch. The **importance ratio** corrects for the policy having changed since the batch was sampled:
 
 $$\rho_t(\theta) = \frac{\pi_\theta(a_t \mid s_t)}{\pi_{\text{old}}(a_t \mid s_t)}$$
 
-PPO maximizes the clipped surrogate objective:
+**3. Clipping.** The objective stops rewarding changes once the ratio leaves $[1-\epsilon, 1+\epsilon]$ in the direction the advantage favors:
 
 $$L_{\text{clip}}(\theta) = \mathbb{E}_t\left[\min\left(\rho_t\hat{A}_t,\; \operatorname{clip}(\rho_t, 1-\epsilon, 1+\epsilon)\hat{A}_t\right)\right]$$
 
-Here $\mathbb{E}_t$ averages over sampled token positions. With clipping parameter $\epsilon = 0.2$:
+With $\epsilon = 0.2$, raising a good token (positive advantage) earns nothing more past $\rho_t = 1.2$, and lowering a bad one (negative advantage) earns nothing more below $\rho_t = 0.8$. This discourages large updates but is not a hard limit.
 
-| Advantage | Desired change | Where the clipped objective stops rewarding that change |
-| --- | --- | --- |
-| $\hat{A}_t > 0$ | Increase the token's probability | $\rho_t \geq 1.2$ |
-| $\hat{A}_t < 0$ | Decrease the token's probability | $\rho_t \leq 0.8$ |
+> [!NOTE]
+> **Old policy or reference policy?** $\pi_{\text{old}}$ is refreshed for every batch and is used in the ratio. $\pi_{\text{ref}}$ stays frozen and is used in the KL penalty that limits drift from the initial model [^10].
 
-Clipping discourages excessive updates; it does not enforce a hard bound on policy change.
+> [!WARNING]
+> A typical PPO-based RLHF setup keeps four models: the policy and critic (trained), plus the reward and reference models (frozen). GRPO removes the critic.
 
-Generation remains sequential within a response, although responses can be batched. For a collected response, token probabilities can be evaluated in parallel using causal masking.
+### 2.4. GRPO: let the group be the baseline
 
-**Old policy versus reference policy.** The old policy is refreshed for each sampling batch. RLHF often also uses a frozen **reference policy** $\pi_{\text{ref}}$ and a KL penalty to limit drift from the initial model [^10]. A typical PPO-based RLHF setup has four model roles: the trainable policy and critic, plus frozen reward and reference models. The critic adds memory and training cost, motivating GRPO.
-
-### 2.4. Group Relative Policy Optimization (GRPO)
-
-GRPO [^14] replaces the critic with **a group of responses to the same prompt**. Sample $G$ responses, obtain final-response rewards $R_1, \dots, R_G$, and compare each reward with the group baseline:
+**Group Relative Policy Optimization** [^14] samples $G$ responses to the same prompt and scores them against each other. With **outcome supervision**, each response gets one final reward $R_i$, which is normalized by the group's mean $\bar{R}$ and standard deviation $\sigma_R$:
 
 $$\hat{A}_{i,t} = \frac{R_i - \bar{R}}{\sigma_R + \delta}$$
 
-Here $\bar{R}$ and $\sigma_R$ are the group's reward mean and standard deviation; a small $\delta > 0$ avoids division by zero. Each token in response $i$ receives the same advantage.
+The small constant $\delta > 0$ avoids division by zero. Rewards $[1, 0, 1, 0]$ become advantages of about $[1, -1, 1, -1]$.
 
-For example, rewards $[1,0,1,0]$ give advantages approximately $[1,-1,1,-1]$: reinforce responses that outperform their group and discourage those that underperform.
-
-| Component | PPO | GRPO with final-response rewards |
+| | PPO | GRPO with outcome supervision |
 | --- | --- | --- |
-| Baseline | Learned value function | Group mean reward |
-| Advantage | Usually GAE, varying by token | Normalized reward, shared across a response |
-| Trained during policy updates | Policy and value function | Policy only |
+| **Baseline** | Learned critic | Group mean reward |
+| **Advantage** | Varies by token (usually GAE) | Same for every token in a response |
+| **Trained models** | Policy and critic | Policy only |
+| **Extra cost** | Critic memory and training | Several responses per prompt |
 
-Both use clipped policy ratios; the original GRPO also includes a reference KL penalty. GRPO saves critic training but requires multiple responses per prompt. Final-response rewards leave token-level credit unresolved. Equal rewards also yield zero advantage; DAPO addresses this wasted-compute issue alongside exploration and response-length problems.
+The same paper also describes **process supervision**, which scores each reasoning step, so advantages can differ between tokens.
 
-### 2.5. DAPO: practical changes for long reasoning responses
+Both methods clip policy ratios, and the original GRPO objective also includes a reference KL penalty. With outcome supervision, two weaknesses remain. Every token in a response gets the same credit, and a group with identical rewards has zero advantage, so it teaches nothing about the task. Only the KL term, if enabled, still contributes to the update.
 
-GRPO simplifies the baseline, but long-response training can still lose exploration, waste updates, or learn from noisy rewards. **DAPO** (*Decoupled Clip and Dynamic Sampling Policy Optimization*) addresses these problems [^17]:
+### 2.5. DAPO: fixes for long reasoning responses
 
-| Problem | DAPO change | How it helps |
+**DAPO** [^17] builds on GRPO and makes four changes:
+
+| Problem | Change | Effect |
 | --- | --- | --- |
-| Responses become too similar (*entropy collapse*) | **Clip-Higher** | Raise the upper ratio threshold while keeping the lower threshold fixed, allowing useful, initially unlikely tokens to gain probability. |
-| All responses in a group receive the same reward | **Dynamic sampling** | Filter all-correct or all-wrong groups and keep sampling until enough groups with differing rewards fill the batch. |
-| Tokens in long responses receive less weight | **Token-level loss** | Average across tokens, replacing GRPO's averaging within each response and then across responses. |
-| Truncation creates noisy failure labels | **Overlong reward shaping** | Mask truncated responses' losses; introduce a gradual length penalty near the limit to discourage excessive length. |
+| Responses become too similar (*entropy collapse*) | **Clip-Higher** | A higher upper clip lets unlikely but useful tokens gain probability. |
+| Every response in a group gets the same reward | **Dynamic sampling** | Drops all-correct and all-wrong groups, and samples until the batch is full. |
+| Tokens in long responses count less | **Token-level loss** | Averages over all tokens instead of per response. |
+| Truncated responses add noisy failure labels | **Overlong reward shaping** | Masks truncated responses and adds a gradual length penalty near the limit. |
 
-Token-level averaging changes loss weights; each response still shares a single advantage. DAPO also drops the reference KL penalty in this long-CoT setting, while clipping continues to compare the current and **old sampling policies**.
+DAPO also drops the reference KL penalty. Each response still shares a single advantage across its tokens.
 
-### 2.6. On-policy distillation
+### 2.6. On-policy distillation {#on-policy-distillation}
 
-**On-policy distillation** uses teacher feedback on the student's own generated responses [^15]:
+Here the student writes the response and the teacher grades **every token** [^15]:
 
 1. Sample a response from the student.
-2. At each generated prefix $s_t$, query the teacher's next-token distribution.
-3. Update the student to reduce divergence from the teacher at those prefixes.
+2. At each prefix $s_t$, get the teacher's next-token distribution.
+3. Update the student to reduce its divergence from the teacher.
 
-One choice is **reverse KL**, with student $\pi_\theta$ and teacher $\pi_{\text{T}}$:
+One common choice is **reverse KL**, which discourages the student from picking tokens the teacher finds unlikely:
 
-$$D_{\text{KL}}\big(\pi_\theta \| \pi_{\text{T}}\big) = \sum_a \pi_\theta(a \mid s_t) \log \frac{\pi_\theta(a \mid s_t)}{\pi_{\text{T}}(a \mid s_t)}$$
+$$D_{\text{KL}}\big(\pi_\theta \,\Vert\, \pi_{\text{T}}\big) = \sum_a \pi_\theta(a \mid s_t) \log \frac{\pi_\theta(a \mid s_t)}{\pi_{\text{T}}(a \mid s_t)}$$
 
-KL is asymmetric: reversing its arguments changes which distribution weights the penalty. Reverse KL discourages assigning student probability to tokens the teacher considers unlikely. On-policy distillation can also use forward KL or other divergences.
+Unlike a single final reward, this gives <mark>dense feedback on prefixes the student actually visits</mark>. It needs the teacher's token probabilities, and results depend on the teacher's quality and the student's capacity.
 
-The benefit is **dense token-level feedback on prefixes the student actually visits**. This form requires teacher token probabilities; learning depends on teacher quality, student capacity, and any additional task rewards.
+Two variants change who the teacher is:
+
+- **Self-distillation:** one model plays both roles. The teacher copy also sees the reference solution; the student copy sees only the problem [^19].
+- **Multi-teacher:** train a separate RL teacher per domain, then send each prompt to the matching teacher to combine their skills in one student [^20].
+
+## 3. LLM Systems {#systems}
+
+> [!TIP]
+> Two things run out: GPU memory and compute. The arithmetic is often not the slowest part; moving data to where it happens is.
+
+### 3.1. FlashAttention
+
+For $n$ tokens with head dimension $d$, attention computes
+
+$$O = \text{softmax}(QK^\top / \sqrt{d})\, V$$
+
+A conventional implementation writes the full $n \times n$ score and probability matrices to **HBM**, the GPU's large but slower memory. **FlashAttention** never does. It loads blocks of $Q$, $K$, and $V$ into **SRAM**, which is small and fast, and computes each block's scores and probabilities there. After each block, it writes only the partial output and a few softmax statistics back to HBM. This is called **tiling**.
+
+![FlashAttention: the GPU memory hierarchy (small, fast SRAM above larger, slower HBM and CPU DRAM), blocks of Q, K, and V copied from HBM to SRAM for computation with the output written back to HBM, and the GPT-2 attention runtime compared with PyTorch]({{ site.baseurl }}/assets/images/Research/flash-attention.png)
+
+*Source: [Dao et al., 2022. FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness](https://arxiv.org/abs/2205.14135).*
+
+**The obstacle is softmax**, which seems to need every score at once. For one query with scores $s_i$ and values $v_i$, the output is a ratio of two sums:
+
+$$o = \frac{\sum_i e^{s_i - m}v_i}{\sum_i e^{s_i - m}} = \frac{N}{D}, \qquad m = \max_i s_i$$
+
+Subtracting the maximum $m$ leaves the ratio unchanged and stops the exponentials from overflowing. **Online softmax** keeps running values of $m$, $N$, and $D$. When a new score raises the maximum, it rescales the old sums by $\alpha$:
+
+$$
+\begin{aligned}
+m_{t+1} &= \max(m_t, s_{t+1}), \qquad \alpha_t = e^{m_t - m_{t+1}} \\
+N_{t+1} &= \alpha_t N_t + e^{s_{t+1} - m_{t+1}} v_{t+1} \\
+D_{t+1} &= \alpha_t D_t + e^{s_{t+1} - m_{t+1}}
+\end{aligned}
+$$
+
+Each score can be thrown away once it is added. The same logic applies to whole blocks, which the GPU processes in parallel. A NumPy demo for one query, which needs at least one finite score:
+
+```python
+import numpy as np
+
+def online_attention(scores, values):
+    m, N, D = -np.inf, 0.0, 0.0       # running max, numerator, denominator
+    for s, v in zip(scores, values):
+        if s == -np.inf:              # masked position: contributes nothing
+            continue
+        m_new = max(m, s)
+        alpha = np.exp(m - m_new)     # rescale old sums to the new max
+        w = np.exp(s - m_new)
+        N, D, m = alpha * N + w * v, alpha * D + w, m_new
+    return N / D
+
+rng = np.random.default_rng(0)
+s, V = 1000 + rng.normal(size=8), rng.normal(size=(8, 4))  # exp(1000) overflows
+s[0] = -np.inf                        # mask the first position
+p = np.exp(s - s.max())
+assert np.allclose(online_attention(s, V), (p / p.sum()) @ V)
+```
+
+**In the backward pass**, FlashAttention rebuilds the attention probabilities block by block from the saved softmax statistics, instead of storing them. The extra computation costs less than the HBM traffic it avoids.
+
+> [!IMPORTANT]
+> FlashAttention is **exact**, up to floating-point rounding, and still takes $O(n^2 d)$ arithmetic. The speedup comes from less memory traffic. The extra memory, beyond inputs and output, drops from $O(n^2)$ to $O(n)$.
+
+### 3.2. Distributed training
+
+| Strategy | What is split | What each GPU holds |
+| --- | --- | --- |
+| **Data parallelism** | The batch | A full copy of the parameters, gradients, and optimizer states; gradients are averaged across GPUs |
+| **ZeRO** [^21] | The batch, plus more training state at each stage. **Stage 1:** optimizer states. **Stage 2:** also gradients. **Stage 3:** also parameters. | A shard of whatever its stage splits, and a full copy of the rest |
+| **Tensor parallelism** [^22] | The work inside a layer, such as attention heads or FFN matrices | A slice of every layer |
+| **Pipeline parallelism** | The layers | A group of consecutive layers |
+
+> [!WARNING]
+> Splitting saves memory but adds communication. Tensor parallelism is especially demanding, because GPUs exchange results inside every layer.
+
+### 3.3. Inference optimization
+
+- **KV caching** stores the keys and values of earlier tokens, so each step computes them only for the new token. The cache grows with sequence length, which makes long contexts expensive to serve.
+- **Speculative decoding** lets a small draft model propose several tokens, which the target model checks in one parallel pass. The acceptance rule keeps the target model's output distribution unchanged. The original paper reports a 2–3× speedup on T5-XXL [^23]. If the draft is often rejected, the gain disappears.
+
+## 4. AI Agents {#agents}
+
+On its own, an LLM knows only what it saw before its training cutoff, and it can only produce output. An **agent** addresses both limits by running the model in a loop with tools.
+
+```mermaid
+flowchart LR
+    C["Goal, context,<br/>and memory"]:::state --> M["LLM reasons<br/>about next step"]:::llm
+    M --> D{"Tool<br/>needed?"}:::decision
+    D -- "limit reached" --> X["Stop or<br/>ask a human"]:::stop
+    D -- "no" --> A["Final<br/>answer"]:::tool
+    D -- "yes" --> T["Harness validates<br/>and runs tool"]:::tool
+    C ~~~ T
+    T -- "observation" --> C
+    classDef state fill:#dbeafe,stroke:#2563eb,color:#111
+    classDef llm fill:#ede9fe,stroke:#7c3aed,color:#111
+    classDef tool fill:#dcfce7,stroke:#16a34a,color:#111
+    classDef decision fill:#fef3c7,stroke:#d97706,color:#111
+    classDef stop fill:#fee2e2,stroke:#dc2626,color:#111
+```
+
+> [!IMPORTANT]
+> **Agent = model + harness.** The harness is everything except the model: context, tools, memory, control flow, and permissions.
+
+### 4.1. Retrieval (RAG)
+
+Why not paste everything into the prompt? Context windows are finite, with limits that vary by model. Models also get distracted by irrelevant text, and every input token costs money. **Retrieval-augmented generation** [^25] adds only the relevant pieces.
+
+```mermaid
+flowchart LR
+    Q["Query"]:::state --> S["Retrieve<br/>candidates"]:::tool
+    K[("Chunked<br/>documents")]:::state --> S
+    S --> R["Rerank<br/>by relevance"]:::tool
+    R --> G["Augment prompt<br/>with top chunks"]:::state
+    G --> L["LLM generates<br/>answer"]:::llm
+    classDef state fill:#dbeafe,stroke:#2563eb,color:#111
+    classDef llm fill:#ede9fe,stroke:#7c3aed,color:#111
+    classDef tool fill:#dcfce7,stroke:#16a34a,color:#111
+```
+
+1. **Index.** Collect documents, split them into chunks (often of fixed size), and embed each chunk. New documents can be added later.
+2. **Retrieve.** Find candidates quickly by meaning (embedding similarity), by keyword (**BM25**), or with a hybrid of both. For embedding search, the query and chunks are encoded separately, so chunk embeddings can be computed ahead of time.
+3. **Rerank.** A **cross-encoder** reads the query and a chunk *together* and scores their relevance. This is slower but usually more accurate, so it runs only on the candidates.
+4. **Augment and generate.** Put the best chunks in the prompt and let the model answer.
+
+Retrieval is scored per query, then averaged over queries [^31]:
+
+| Metric | Question it answers | How to compute it |
+| --- | --- | --- |
+| **Recall@k** | Did we find the relevant chunks? | Relevant chunks in the top k ÷ all chunks judged relevant |
+| **Precision@k** | Is the top k free of noise? | Relevant chunks in the top k ÷ k |
+| **RR@k** | How soon does the first relevant chunk appear? | 1 ÷ its rank, or 0 if it is not in the top k |
+| **nDCG@k** | Are the most relevant chunks ranked first? | Sum of rank-discounted relevance in the top k ÷ that sum for the ideal ranking |
+
+> [!NOTE]
+> Coding agents often use `grep` instead of RAG. Code has exact names to search for, and there is no index to keep up to date. My [RAG notes]({{ site.baseurl }}/research/rag) cover embeddings and the pipeline in more depth.
+
+### 4.2. Tool calling
+
+RAG supplies facts, but the model still cannot *do* anything. With tools such as web search, a calculator, or email, a call takes three steps:
+
+1. The model **proposes** a call: a function and its arguments.
+2. The harness checks the call and **runs** it.
+3. The model reads the **result** and continues.
+
+Models learn this through **SFT** on tool-use examples or through **prompting** with tool descriptions. With many tools, similar ones get confused, so a **router** can first select a few based on the query, conversation, and settings.
+
+#### Model Context Protocol (MCP)
+
+**MCP** [^26] is a standard way to connect tools and data to LLM applications, so one server can work with many of them.
+
+![Model Context Protocol: a user request goes to Claude Desktop (the host), whose MCP client exchanges JSON-RPC messages with a book provider MCP server that exposes tools (find, recommend), prompts (find by title, recommend by taste), and resources (personal collection, top books)]({{ site.baseurl }}/assets/images/Research/mcp-client-server.svg)
+
+- **Host:** the application the user interacts with, such as Claude Desktop. It creates one client per server.
+- **Client:** talks to exactly one server. Since the July 2026 revision, MCP is stateless: each request carries its own protocol version and capabilities.
+- **Server:** offers **tools** the *model* calls, **prompts** the *user* selects, and **resources** the *application* reads.
+
+For the request in the figure, the model proposes calling `recommend`, and the MCP client sends the request. The two `_meta` fields shown are required on every request:
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 2,
+  "method": "tools/call",
+  "params": {
+    "name": "recommend",
+    "arguments": { "genre": "poetry", "reader": "teddy bear" },
+    "_meta": {
+      "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+      "io.modelcontextprotocol/clientCapabilities": {}
+    }
+  }
+}
+```
+
+> [!WARNING]
+> Tool definitions use input tokens on every model call. **Prompt caching** reuses the keys and values of an unchanged prefix, so keep the definitions stable and at the start of the prompt.
+
+### 4.3. Harness engineering
+
+| Part | What it does |
+| --- | --- |
+| **Control loop** | **ReAct** [^27] alternates reasoning and acting: think, call a tool, observe, repeat. |
+| **Context compaction** | Frees space in a long conversation by deleting old content, keeping a sliding window, or summarizing. A useful summary keeps progress, constraints, remaining work, and references. |
+| **Memory** | Short-term memory lives in the current context. Long-term memory is saved outside it and loaded when needed. |
+| **Sub-agents** | Handle well-defined, independent subtasks. They need not talk to each other; each reports back to the main agent. |
+| **Agent-to-agent communication** | **A2A** [^28] is an open protocol for agents to work together, as MCP is for tools. |
+
+## 5. Trade-offs and Failure Modes
+
+> [!CAUTION]
+> **Agent loops can amplify small errors.** A wrong tool result goes back into the context and shapes every later step. Set limits on steps and cost, validate tool calls, and ask for approval before irreversible actions.
+
+- **Fine-tuning is a poor way to add changing facts.** Try prompting or RAG first; fine-tune for behavior and format.
+- **RL optimizes the reward you wrote, not the one you meant.** Verifiable rewards are harder to game, but they exist only for checkable tasks.
+- **A longer context is not always a better one.** It costs more to serve, and models can miss evidence placed in the middle [^24].
+- **RAG is limited by retrieval.** If the right chunk is not found, the model may still answer confidently. Measure retrieval separately from the final answer.
+
+## 6. Review and Open Questions
+
+**Key takeaways**
+
+- Pre-training, SFT, and preference tuning differ mainly in their *signal*: the next token, a good example, or a comparison.
+- PPO, GRPO, and DAPO share one idea: reinforce responses that beat a baseline. They differ in the baseline and in how they keep updates stable.
+- An agent's abilities come from both the model and the harness, so either one can be the thing to fix.
+
+**Still curious about**
+
+- Could an LLM application be extended to federated training with [Flower](https://flower.ai/)?
+- When does on-policy distillation beat RL with verifiable rewards for the same compute?
 
 ## References {#references}
 
@@ -339,3 +522,28 @@ The benefit is **dense token-level feedback on prefixes the student actually vis
 
 [^18]: [OpenAI Spinning Up. Part 3: Intro to Policy Optimization](https://spinningup.openai.com/en/latest/spinningup/rl_intro3.html)
 
+[^19]: [Zhao et al., 2026. Self-Distilled Reasoner: On-Policy Self-Distillation for Large Language Models](https://arxiv.org/abs/2601.18734)
+
+[^20]: [Ma et al., 2026. MOPD: Multi-Teacher On-Policy Distillation for Capability Integration in LLM Post-Training](https://arxiv.org/abs/2606.30406)
+
+[^21]: [Rajbhandari et al., 2019. ZeRO: Memory Optimizations Toward Training Trillion Parameter Models](https://arxiv.org/abs/1910.02054)
+
+[^22]: [Shoeybi et al., 2019. Megatron-LM: Training Multi-Billion Parameter Language Models Using Model Parallelism](https://arxiv.org/abs/1909.08053)
+
+[^23]: [Leviathan et al., 2023. Fast Inference from Transformers via Speculative Decoding](https://arxiv.org/abs/2211.17192)
+
+[^24]: [Liu et al., 2023. Lost in the Middle: How Language Models Use Long Contexts](https://arxiv.org/abs/2307.03172)
+
+[^25]: [Lewis et al., 2020. Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks](https://arxiv.org/abs/2005.11401)
+
+[^26]: [Model Context Protocol specification, revision 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28)
+
+[^27]: [Yao et al., 2022. ReAct: Synergizing Reasoning and Acting in Language Models](https://arxiv.org/abs/2210.03629)
+
+[^28]: [Agent2Agent (A2A) Protocol](https://a2a-protocol.org/)
+
+[^29]: [Grattafiori et al., 2024. The Llama 3 Herd of Models](https://arxiv.org/abs/2407.21783)
+
+[^30]: [Hugging Face TRL documentation. SFT Trainer: Train on completion only](https://huggingface.co/docs/trl/en/sft_trainer#train-on-completion-only)
+
+[^31]: [ir-measures documentation. Measures](https://ir-measur.es/en/latest/measures.html)

@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="640" viewBox="0 0 1100 640" role="img" aria-labelledby="title desc">
+  <title id="title">Model Context Protocol (MCP): host, client, and server</title>
+  <desc id="desc">A user asks Claude Desktop, the MCP host, to recommend a new poetry book for a teddy bear. The MCP client inside the host exchanges JSON-RPC messages with a book provider MCP server. The server exposes three kinds of primitives: tools (find, recommend), which the model calls; prompts (find by title, recommend by taste), which the user selects; and resources (personal collection, top books), which the application reads.</desc>
+
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto-start-reverse" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#64748b"/>
+    </marker>
+    <style>
+      .title { font: 700 29px Arial, sans-serif; fill: #0f172a; }
+      .section { font: 700 16px Arial, sans-serif; letter-spacing: 1.2px; fill: #475569; }
+      .label { font: 700 21px Arial, sans-serif; fill: #0f172a; }
+      .item { font: 18px Arial, sans-serif; fill: #0f172a; }
+      .mono { font: 18px Consolas, 'Courier New', monospace; fill: #0f172a; }
+      .small { font: 17px Arial, sans-serif; fill: #475569; }
+      .quote { font: italic 20px Arial, sans-serif; fill: #0f172a; }
+      .panel { fill: #ffffff; stroke: #cbd5e1; stroke-width: 2; stroke-dasharray: 9 7; }
+      .box { stroke-width: 2; }
+      .userfill { fill: #ede9fe; stroke: #8b5cf6; }
+      .clientfill { fill: #dbeafe; stroke: #3b82f6; }
+      .serverfill { fill: #fef3c7; stroke: #f59e0b; }
+      .primfill { fill: #dcfce7; stroke: #22c55e; }
+      .arrow { stroke: #64748b; stroke-width: 2.4; fill: none; marker-end: url(#arrow); }
+      .both { stroke: #64748b; stroke-width: 2.4; fill: none; marker-start: url(#arrow); marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect width="1100" height="640" fill="#ffffff"/>
+  <text x="550" y="48" text-anchor="middle" class="title">Model Context Protocol (MCP): host, client, and server</text>
+
+  <!-- Host with its MCP client -->
+  <rect x="40" y="92" width="350" height="218" rx="16" class="panel"/>
+  <text x="215" y="124" text-anchor="middle" class="section">HOST</text>
+  <text x="215" y="152" text-anchor="middle" class="label">Claude Desktop</text>
+  <rect x="85" y="180" width="260" height="90" rx="9" class="clientfill box"/>
+  <text x="215" y="232" text-anchor="middle" class="label">MCP client</text>
+
+  <!-- User request -->
+  <rect x="40" y="432" width="350" height="112" rx="9" class="userfill box"/>
+  <text x="215" y="462" text-anchor="middle" class="section">USER REQUEST</text>
+  <text x="215" y="493" text-anchor="middle" class="quote">“Recommend a new poetry</text>
+  <text x="215" y="520" text-anchor="middle" class="quote">book for my teddy bear”</text>
+  <path d="M215 432 L215 314" class="arrow"/>
+
+  <!-- Client-server connection -->
+  <path d="M349 225 L636 225" class="both"/>
+  <text x="516" y="210" text-anchor="middle" class="small">JSON-RPC messages</text>
+
+  <!-- Server -->
+  <rect x="640" y="170" width="260" height="110" rx="9" class="serverfill box"/>
+  <text x="770" y="219" text-anchor="middle" class="label">MCP server</text>
+  <text x="770" y="246" text-anchor="middle" class="small">Book provider</text>
+
+  <path d="M690 284 L574 376" class="both"/>
+  <path d="M770 284 L770 376" class="both"/>
+  <path d="M850 284 L966 376" class="both"/>
+
+  <!-- Tools -->
+  <rect x="475" y="380" width="190" height="220" rx="16" class="panel"/>
+  <text x="570" y="412" text-anchor="middle" class="label">Tools</text>
+  <text x="570" y="437" text-anchor="middle" class="small">called by the model</text>
+  <rect x="487" y="456" width="166" height="56" rx="9" class="primfill box"/>
+  <text x="570" y="490" text-anchor="middle" class="mono">find</text>
+  <rect x="487" y="526" width="166" height="56" rx="9" class="primfill box"/>
+  <text x="570" y="560" text-anchor="middle" class="mono">recommend</text>
+
+  <!-- Prompts -->
+  <rect x="675" y="380" width="190" height="220" rx="16" class="panel"/>
+  <text x="770" y="412" text-anchor="middle" class="label">Prompts</text>
+  <text x="770" y="437" text-anchor="middle" class="small">selected by the user</text>
+  <rect x="687" y="456" width="166" height="56" rx="9" class="primfill box"/>
+  <text x="770" y="490" text-anchor="middle" class="item">Find by title</text>
+  <rect x="687" y="526" width="166" height="56" rx="9" class="primfill box"/>
+  <text x="770" y="549" text-anchor="middle" class="item">Recommend</text>
+  <text x="770" y="571" text-anchor="middle" class="item">by taste</text>
+
+  <!-- Resources -->
+  <rect x="875" y="380" width="190" height="220" rx="16" class="panel"/>
+  <text x="970" y="412" text-anchor="middle" class="label">Resources</text>
+  <text x="970" y="437" text-anchor="middle" class="small">read by the app</text>
+  <rect x="887" y="456" width="166" height="56" rx="9" class="primfill box"/>
+  <text x="970" y="479" text-anchor="middle" class="item">Personal</text>
+  <text x="970" y="501" text-anchor="middle" class="item">collection</text>
+  <rect x="887" y="526" width="166" height="56" rx="9" class="primfill box"/>
+  <text x="970" y="560" text-anchor="middle" class="item">Top books</text>
+</svg>
