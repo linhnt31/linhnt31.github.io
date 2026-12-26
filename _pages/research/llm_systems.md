@@ -30,7 +30,7 @@ A model trained only to predict the next token continues your text; it does not 
 ## 1. Training: From Raw Text to a Helpful Model {#training}
 
 > [!TIP]
-> Pre-training teaches the model what text looks like. SFT shows it what a good answer looks like. Preference tuning teaches it which of two answers is better.
+> Pre-training teaches the model what text looks like. SFT shows it what a good answer looks like (e.g., an instruction-following assistant, domain specialist). Preference tuning teaches it which of two answers is better.
 
 ![LLM training pipeline: self-supervised pre-training produces a base model, supervised fine-tuning produces the SFT model, and DPO uses preference data sampled from the SFT model to produce the aligned model]({{ site.baseurl }}/assets/images/Research/llm-training-pipeline-dpo.svg)
 
@@ -147,7 +147,18 @@ flowchart LR
 | **RLHF** (human feedback) | A reward model trained on preferences [^10] | Which response is more helpful? |
 | **RLVR** (verifiable rewards) | An automatic checker [^11] | Does the code pass its tests? |
 
-Reward models are commonly trained with the **Bradley-Terry model**, which turns the difference between two scores into the probability that one response is preferred. Either source works with PPO or GRPO, and they can be combined.
+Either source works with PPO or GRPO, and they can be combined.
+
+Reward models are commonly trained with the **Bradley-Terry model** [^32]:
+
+- **Definition:** every response gets a score, and the gap between two scores sets the probability that the first is preferred ($\succ$) to the second:
+
+$$P(y_w \succ y_l \mid x) = \frac{e^{r_\phi(x, y_w)}}{e^{r_\phi(x, y_w)} + e^{r_\phi(x, y_l)}} = \sigma\big(r_\phi(x, y_w) - r_\phi(x, y_l)\big)$$
+
+- **Function:** it turns "this answer is better than that one" labels into a numeric reward for any single response. Training minimizes $-\log P(y_w \succ y_l \mid x)$ over the labeled pairs. DPO [^8] uses the same model with its implicit reward.
+- **Properties:**
+  - *Only the gap matters.* A gap of 0 gives 50%, 1 gives about 73%, and 2 gives about 88%. Adding the same constant to both scores changes nothing, so a score only has meaning relative to other responses to the same prompt.
+  - *Preferences are transitive.* If A is favored over B and B over C, then A is favored over C. The model cannot represent circular preferences, and its basic form has no ties.
 
 ### 2.2. Policy gradients
 
@@ -349,9 +360,14 @@ assert np.allclose(online_attention(s, V), (p / p.sum()) @ V)
 > [!WARNING]
 > Splitting saves memory but adds communication. Tensor parallelism is especially demanding, because GPUs exchange results inside every layer.
 
-### 3.3. Inference optimization
+### 3.3. Inference optimization {#inference-optimization}
 
-- **KV caching** stores the keys and values of earlier tokens, so each step computes them only for the new token. The cache grows with sequence length, which makes long contexts expensive to serve.
+- **KV caching** stores the keys and values of earlier tokens, so each step computes them only for the new token. The cache grows with sequence length, which makes long contexts expensive to serve. In the animation, purple marks what comes from the cache: without it, every step recomputes attention for all tokens; with it, only for the newest one.
+
+  ![KV caching over four generation steps: without a cache, the queries, keys, and values of all tokens are recomputed at each step; with a cache, only the newest token's query, key, and value are computed, and earlier keys and values are reused]({{ site.baseurl }}/assets/images/Research/kv-caching.gif)
+
+  *Source and further reading: [João Lages. Transformers KV Caching Explained](https://medium.com/@joaolages/kv-caching-explained-276520203249).*
+
 - **Speculative decoding** lets a small draft model propose several tokens, which the target model checks in one parallel pass. The acceptance rule keeps the target model's output distribution unchanged. The original paper reports a 2–3× speedup on T5-XXL [^23]. If the draft is often rejected, the gain disappears.
 
 ## 4. AI Agents {#agents}
@@ -449,7 +465,16 @@ For the request in the figure, the model proposes calling `recommend`, and the M
 ```
 
 > [!WARNING]
-> Tool definitions use input tokens on every model call. **Prompt caching** reuses the keys and values of an unchanged prefix, so keep the definitions stable and at the start of the prompt.
+> **Every tool costs tokens on every model call.** Its name, description, and argument schema are sent each time, even if the model never uses it.
+
+**Prompt caching** reduces this cost [^33]. When a request starts with exactly the same tokens as a recent one, the provider can reuse the attention key and value vectors ($K$ and $V$) it already computed for them, and process only the rest. This is the [KV cache](#inference-optimization) from 3.3, kept between requests; it has nothing to do with the key-value pairs in a tool's JSON schema. So put what rarely changes first:
+
+```text
+tool definitions → system prompt → conversation so far → new message
+└────────────── same as last time: reused ───────────┘   └ computed ┘
+```
+
+Reuse stops at the first difference. Adding, editing, or reordering a tool changes the start of the prompt, so everything from that point on must be computed again. A router that picks different tools for each query can therefore cancel the savings. Cached tokens are cheaper, but they still take up space in the context window.
 
 ### 4.3. Harness engineering
 
@@ -547,3 +572,7 @@ For the request in the figure, the model proposes calling `recommend`, and the M
 [^30]: [Hugging Face TRL documentation. SFT Trainer: Train on completion only](https://huggingface.co/docs/trl/en/sft_trainer#train-on-completion-only)
 
 [^31]: [ir-measures documentation. Measures](https://ir-measur.es/en/latest/measures.html)
+
+[^32]: [Bradley and Terry, 1952. Rank Analysis of Incomplete Block Designs: I. The Method of Paired Comparisons](https://doi.org/10.1093/biomet/39.3-4.324)
+
+[^33]: [Claude API documentation. Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)

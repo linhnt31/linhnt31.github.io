@@ -42,6 +42,7 @@ As an undergraduate, I led research on software-defined networking, wireless sen
 <div class="posts-box">
 <p style="margin:0 0 0.4em;"><i class="fas fa-bullhorn" style="color:#ff9800;"></i>&nbsp; <strong>Latest posts</strong><a href="{{site.baseurl}}/blog/" style="float:right; font-size:0.92em;">All posts &rarr;</a></p>
 <ul style="margin:0; padding-left:1.4em;">
+<li><span style="float:right; color:#777;">Dec 2026</span><a href="{{site.baseurl}}/research/llm_systems"><strong>How LLMs Work</strong></a> <span class="tag">Technical</span></li>
 <li><span style="float:right; color:#777;">Nov 2026</span><a href="{{site.baseurl}}/blog/rebuttal_lessons_learned"><strong>Lessons learned from my rebuttals</strong></a> <span class="tag">Research tips</span></li>
 <li><span style="float:right; color:#777;">Nov 2026</span><a href="{{site.baseurl}}/misc/#advance-cohort4-2026"><strong>ADVANCE CRT 4th Cohort Celebration, Cork</strong></a> <span class="tag">Experience</span></li>
 <li><span style="float:right; color:#777;">Sep 2026</span><a href="{{site.baseurl}}/research/transformer_llms"><strong>How Transformer LLMs Work</strong></a> <em>(living post)</em> <span class="tag">Technical</span></li>

@@ -94,12 +94,17 @@ mark {
   color: #111;
 }
 
-/* Visitor count at the end of a post (view-counter.html) */
+/* Visitor count at the top of a post (view-counter.html).
+   Its space is kept while the number loads, so the text below does not jump. */
 .view-count {
-  margin-top: 2em;
+  margin: 0 0 1em;
   font-size: $small-font-size;
   color: #666;
-  text-align: center;
+  visibility: hidden;
+
+  &.loaded {
+    visibility: visible;
+  }
 }
 
 details.derivation {
