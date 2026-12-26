@@ -28,23 +28,22 @@
     <body>
         <main>
             <article>
-                {%- comment -%} The visitor count goes under the post's title, or first if the post has none {%- endcomment -%}
-                {%- capture views -%}{% include view-counter.html %}{%- endcapture -%}
+                {%- comment -%} The view count and like button go under the post's title, or first if the post has none {%- endcomment -%}
+                {%- capture stats -%}{% include view-counter.html %}{% include like-button.html %}{%- endcapture -%}
                 {%- assign title = content | strip | split: '</h1>' | first -%}
                 {%- assign opening = title | slice: 0, 3 -%}
-                {%- if views != '' and opening == '<h1' -%}
+                {%- if stats != '' and opening == '<h1' -%}
                   {%- unless title contains 'id="table-of-contents"' -%}{%- assign has_title = true -%}{%- endunless -%}
                 {%- endif -%}
                 {% if has_title %}
                 {{ title }}</h1>
-                {{ views }}
+                <div class="post-stats">{{ stats }}</div>
                 {{ content | strip | remove_first: title | remove_first: '</h1>' }}
                 {% else %}
-                {{ views }}
+                {% if stats != '' %}<div class="post-stats">{{ stats }}</div>{% endif %}
                 {{ content }}
                 {% endif %}
             </article>
-            {% include like-button.html %}
             {% include note-enhancements.html %}
             <script type="text/x-mathjax-config"> MathJax.Hub.Config({ TeX: { equationNumbers: { autoNumber: "all" } } }); </script> 
             <script type="text/x-mathjax-config"> MathJax.Hub.Config({ tex2jax: { inlineMath: [ ['$','$'], ["\\(","\\)"] ], processEscapes: true } }); </script> <script src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML" type="text/javascript"></script>

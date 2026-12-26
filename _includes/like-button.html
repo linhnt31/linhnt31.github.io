@@ -1,7 +1,7 @@
 {%- if page.path contains '_pages/research/' or page.path contains '_pages/blog/' -%}
-<!-- Like button at the end of each post: no login, one like per browser. Likes are stored at
+<!-- Like button next to the view count: no login, one like per browser. Likes are stored at
      abacus.jasoncameron.dev, like the view count; if it is unreachable, the button stays hidden. -->
-<p class="like-post" hidden>
+<p class="like-post">
   <button type="button"><i class="far fa-heart" aria-hidden="true"></i> <span class="like-label">Like</span> <span class="like-count"></span></button>
 </p>
 <script>
@@ -35,7 +35,7 @@
       var liked = false;
       try { liked = !!localStorage.getItem(flag); } catch (e) { /* storage blocked */ }
       show(data.value, liked);
-      box.hidden = false;
+      box.classList.add('loaded');
     }).catch(function () { /* leave the button hidden */ });
 
     button.addEventListener('click', function () {

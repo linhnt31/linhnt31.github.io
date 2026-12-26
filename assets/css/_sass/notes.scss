@@ -94,12 +94,20 @@ mark {
   color: #111;
 }
 
-/* Visitor count at the top of a post (view-counter.html).
-   Its space is kept while the number loads, so the text below does not jump. */
-.view-count {
-  margin: 0 0 1em;
+/* View count and like button at the top of a post (view-counter.html, like-button.html).
+   Their space is kept while the numbers load, so the text below does not jump. */
+.post-stats {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  margin: 0.2em 0 1em;
   font-size: $small-font-size;
   color: #666;
+}
+
+.view-count,
+.like-post {
+  margin: 0;
   visibility: hidden;
 
   &.loaded {
@@ -107,19 +115,14 @@ mark {
   }
 }
 
-/* Like button at the end of a post (like-button.html) */
 .like-post {
-  margin: 2em 0 0;
-  text-align: center;
-
   button {
-    padding: 0.4em 1.1em;
+    padding: 0.1em 0.8em;
     border: 1px solid #cbd5e1;
     border-radius: 999px;
     background: #fff;
     font: inherit;
-    font-size: $small-font-size;
-    color: #555;
+    color: inherit;
     cursor: pointer;
 
     &:hover,
