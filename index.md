@@ -9,7 +9,7 @@ published: true
 
 <div style="background:linear-gradient(135deg, #e6f2f8 0%, #f7fbfd 100%); border-left:5px solid #2d84ac; border-radius:8px; box-shadow:0 3px 12px rgba(45,132,172,0.18); padding:1.1em 1.4em; margin:1.2em 0 1.6em;">
 <p style="margin:0 0 0.4em; font-family:'Lato', sans-serif; font-weight:bold; font-size:1.3rem; color:#2d84ac;">Welcome to my personal space!</p>
-<p style="margin:0; font-size:1.02rem;">This is where I share my research updates, technical posts, travel memories, and stories of the wonderful people I've met along the way. Beyond Decentralized AI, I am curious about <em>psychology</em>. My work models people as rational, strategic agents, yet psychology reminds me how much richer the human mind is: its <em>intelligence</em>, its <em>consciousness</em>, and the <em>unconscious</em> processes that shape our choices.</p>
+<p style="margin:0; font-size:1.02rem;">This is where I share my research updates, technical posts, and stories of the wonderful people I've met along the way. Beyond Decentralized AI, I am curious about <em>psychology</em>. My work models people as rational, strategic agents, yet psychology reminds me how much richer the human mind is: its <em>intelligence</em>, its <em>consciousness</em>, and the <em>unconscious</em> processes that shape our choices.</p>
 </div>
 <div style="background:#e8f5e9; border-left:5px solid #13712e; border-radius:8px; padding:0.7em 1.2em; margin:0 0 1.6em; font-size:0.95rem;">
 <i class="fas fa-search" style="color:#2e7d32;"></i>&nbsp; <strong style="color:#2e7d32;">Seeking AI Research/Applied Scientist roles starting August 2027.</strong>
