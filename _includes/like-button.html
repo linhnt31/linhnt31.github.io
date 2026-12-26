@@ -1,0 +1,52 @@
+{%- if page.path contains '_pages/research/' or page.path contains '_pages/blog/' -%}
+<!-- Like button at the end of each post: no login, one like per browser. Likes are stored at
+     abacus.jasoncameron.dev, like the view count; if it is unreachable, the button stays hidden. -->
+<p class="like-post" hidden>
+  <button type="button"><i class="far fa-heart" aria-hidden="true"></i> <span class="like-label">Like</span> <span class="like-count"></span></button>
+</p>
+<script>
+  (function () {
+    var box = document.querySelector('.like-post');
+    var button = box.querySelector('button');
+    var api = 'https://abacus.jasoncameron.dev/';
+    var key = 'linhnt31-github-io/likes-{{ page.url | slugify }}';
+    var flag = 'liked:' + key;
+    var isLocal = /^(localhost|127\.0\.0\.1|0\.0\.0\.0)$/.test(location.hostname);
+    var likes = 0;
+
+    function show(count, liked) {
+      likes = count;
+      box.querySelector('.like-count').textContent = count ? count.toLocaleString('en') : '';
+      box.querySelector('.like-label').textContent = liked ? 'Liked' : 'Like';
+      box.querySelector('i').className = (liked ? 'fas' : 'far') + ' fa-heart';
+      button.classList.toggle('liked', liked);
+      button.disabled = liked;
+    }
+
+    function call(action) {
+      return fetch(api + action + '/' + key).then(function (response) {
+        if (action === 'get' && response.status === 404) return { value: 0 }; /* no likes yet */
+        if (!response.ok) throw new Error('Counter returned ' + response.status);
+        return response.json();
+      });
+    }
+
+    call('get').then(function (data) {
+      var liked = false;
+      try { liked = !!localStorage.getItem(flag); } catch (e) { /* storage blocked */ }
+      show(data.value, liked);
+      box.hidden = false;
+    }).catch(function () { /* leave the button hidden */ });
+
+    button.addEventListener('click', function () {
+      var before = likes;
+      show(before + 1, true);
+      if (isLocal) return; /* previews show the effect but never count */
+      call('hit').then(function (data) {
+        show(data.value, true);
+        try { localStorage.setItem(flag, '1'); } catch (e) { /* storage blocked */ }
+      }).catch(function () { show(before, false); });
+    });
+  })();
+</script>
+{%- endif -%}

@@ -107,6 +107,34 @@ mark {
   }
 }
 
+/* Like button at the end of a post (like-button.html) */
+.like-post {
+  margin: 2em 0 0;
+  text-align: center;
+
+  button {
+    padding: 0.4em 1.1em;
+    border: 1px solid #cbd5e1;
+    border-radius: 999px;
+    background: #fff;
+    font: inherit;
+    font-size: $small-font-size;
+    color: #555;
+    cursor: pointer;
+
+    &:hover,
+    &.liked {
+      border-color: #dc2626;
+      color: #dc2626;
+    }
+
+    &.liked {
+      background: #fef2f2;
+      cursor: default;
+    }
+  }
+}
+
 details.derivation {
   margin: 1.2em 0;
   padding: 0.6em 1em;
