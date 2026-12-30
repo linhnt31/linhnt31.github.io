@@ -25,8 +25,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Inter:wght@400..700&display=swap">
-  <link rel="stylesheet" href="assets/cocogen.css?v=3">
-  <script defer src="assets/cocogen.js?v=3"></script>
+  <link rel="stylesheet" href="assets/cocogen.css?v=4">
+  <script defer src="assets/cocogen.js?v=4"></script>
   <!-- Google Analytics, as on the rest of the site -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-V0TBR5PTVH"></script>
   <script>
@@ -56,7 +56,14 @@
     <!-- Overview: a bento of tiles -->
     <section class="hero wrap" id="overview" aria-labelledby="paper-title">
       <div class="tile t-title">
-        <p class="topic">Federated learning · Game theory</p>
+        <div class="t-top">
+          <p class="topic">Federated learning · Game theory</p>
+          <!-- Filled in by initStats() in cocogen.js; each part stays hidden until its number loads -->
+          <div class="stats">
+            <p class="views"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></svg><span></span></p>
+            <button type="button" class="like"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.3 4.6 13a4.8 4.8 0 0 1 6.8-6.8l.6.6.6-.6a4.8 4.8 0 0 1 6.8 6.8Z"/></svg><span class="like-label">Like</span> <span class="like-count"></span></button>
+          </div>
+        </div>
         <h1 id="paper-title"><span class="mark">CoCoGen<b>+</b></span> Cooperate to Compete: Strategic Data Generation and Incentivization Framework for Coopetitive Cross-Silo Federated Learning</h1>
         <p class="lead">How much synthetic data should an organization generate when the partners it trains with are also its competitors?</p>
         <div class="resources">

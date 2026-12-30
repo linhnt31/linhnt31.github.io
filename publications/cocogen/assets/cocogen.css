@@ -80,8 +80,18 @@ sub, sup { line-height: 0 }
 .tile-label { margin-bottom: 12px; font: 600 11px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--faint) }
 
 .t-title { grid-area: title; display: flex; flex-direction: column; color: #fff; background: radial-gradient(110% 90% at 100% 0%, rgba(30, 120, 108, .55) 0%, rgba(13, 21, 36, 0) 60%), var(--ink) }
+.t-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px }
 .topic { display: flex; align-items: center; gap: 9px; font: 600 11.5px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: #8fe6d3 }
 .topic::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor }
+/* View count and like button. Their space is kept while the numbers load, so nothing jumps. */
+.stats { display: flex; align-items: center; gap: 14px; font-size: 13px; font-weight: 500; line-height: 1; color: #b5bdca; font-variant-numeric: tabular-nums; white-space: nowrap }
+.views, .like { display: inline-flex; align-items: center; gap: 7px; visibility: hidden }
+.views.loaded, .like.loaded { visibility: visible }
+.like { height: 34px; padding: 0 13px; border: 1px solid rgba(255, 255, 255, .24); border-radius: 999px; font-weight: 600; color: #fff; transition: background .2s, border-color .2s, color .2s }
+.like:hover, .like.liked { border-color: #ff86ae; color: #ff86ae }
+.like.liked { background: rgba(255, 134, 174, .12); cursor: default }
+.like.liked .icon { fill: currentColor }
+.like-count:empty { display: none }
 .t-title h1 { margin-top: auto; padding-top: 40px; max-width: 36em; font: 500 clamp(18px, 1.55vw, 22px)/1.32 var(--sans); letter-spacing: -.01em; color: #d9dfe8; text-wrap: pretty }
 .t-title h1 .mark { display: block; margin-bottom: 14px; font: 650 clamp(64px, 8.4vw, 124px)/.9 var(--display); letter-spacing: -.055em; color: #fff }
 .t-title h1 .mark b { font-weight: inherit; color: var(--coop-glow) }
@@ -478,7 +488,7 @@ dialog.viewer::backdrop { background: rgba(13, 21, 36, .78) }
   * { transition-duration: 0s !important }
 }
 @media print {
-  .dock, .story, .options, .ex-track, .ex-nav, .enlarge, .cite-actions, .fp-foot, dialog { display: none !important }
+  .dock, .stats, .story, .options, .ex-track, .ex-nav, .enlarge, .cite-actions, .fp-foot, dialog { display: none !important }
   .js .panel[hidden], .js .ex-panel[hidden], .js .fpanel[hidden] { display: block !important }
   html, .sheet, .tile { background: #fff }
   .js .captions > .cap { visibility: visible; opacity: 1; grid-area: auto }

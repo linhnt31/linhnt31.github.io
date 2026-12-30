@@ -454,6 +454,65 @@
     progress();
   }
 
+  /* View count and like button, as on the blog posts (_includes/view-counter.html, like-button.html):
+     no login, one view and one like per browser, and previews never count. The numbers live at
+     abacus.jasoncameron.dev; if it is unreachable, both stay hidden. */
+  function initStats() {
+    var views = document.querySelector('.views');
+    var like = document.querySelector('.like');
+    if (!views || !like || !window.fetch) { return; }
+    var viewKey = 'linhnt31-github-io/publications-cocogen';
+    var likeKey = 'linhnt31-github-io/likes-publications-cocogen';
+    var isLocal = /^(|localhost|127\.0\.0\.1|0\.0\.0\.0)$/.test(location.hostname); /* empty for file:// */
+    var likes = 0, liked = false;
+
+    function stored(flag) {
+      try { return !!localStorage.getItem(flag); } catch (e) { return false; } /* storage blocked */
+    }
+    function store(flag) {
+      try { localStorage.setItem(flag, '1'); } catch (e) { /* storage blocked */ }
+    }
+    function call(action, key) {
+      return fetch('https://abacus.jasoncameron.dev/' + action + '/' + key).then(function (response) {
+        if (action === 'get' && response.status === 404) { return { value: 0 }; } /* nothing counted yet */
+        if (!response.ok) { throw new Error('Counter returned ' + response.status); }
+        return response.json();
+      });
+    }
+    function showLikes(count, on) {
+      likes = count;
+      liked = on;
+      like.querySelector('.like-count').textContent = count ? count.toLocaleString('en') : '';
+      like.querySelector('.like-label').textContent = on ? 'Liked' : 'Like';
+      like.classList.toggle('liked', on);
+      like.setAttribute('aria-disabled', String(on));
+    }
+
+    var action = isLocal || stored('viewed:' + viewKey) ? 'get' : 'hit';
+    call(action, viewKey).then(function (data) {
+      views.querySelector('span').textContent =
+        'Viewed by ' + data.value.toLocaleString('en') + (data.value === 1 ? ' person' : ' people');
+      views.classList.add('loaded');
+      if (action === 'hit') { store('viewed:' + viewKey); }
+    }).catch(function () { /* leave the count hidden */ });
+
+    call('get', likeKey).then(function (data) {
+      showLikes(data.value, stored('liked:' + likeKey));
+      like.classList.add('loaded');
+    }).catch(function () { /* leave the button hidden */ });
+
+    like.addEventListener('click', function () {
+      if (liked) { return; }
+      var before = likes;
+      showLikes(before + 1, true);
+      if (isLocal) { return; } /* previews show the effect but never count */
+      call('hit', likeKey).then(function (data) {
+        showLikes(data.value, true);
+        store('liked:' + likeKey);
+      }).catch(function () { showLikes(before, false); });
+    });
+  }
+
   /* Citation: copy BibTeX */
   function initCopy() {
     var btn = document.getElementById('copy-bib');
@@ -506,6 +565,7 @@
   var renderCharts = initCharts();
   initFindings(renderCharts);
   initDock();
+  initStats();
   initCopy();
   initViewer();
 })();
