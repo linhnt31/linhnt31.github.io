@@ -101,6 +101,18 @@
 
 .tag-accepted { color: #2e7d32; border-color: #a5d6a7; background-color: #f1f8f1; font-weight: 600; }
 .tag-if       { color: #a51d24; border-color: #e3a3a7; background-color: #fff5f5; font-weight: 600; }
+
+/* Impact factor badges link to the journal's JCR metrics; keep them red, not link blue */
+.ref-meta a.tag-if {
+  color: #a51d24;
+  text-decoration: none;
+
+  &:hover {
+    background-color: #a51d24;
+    color: #fff;
+  }
+}
+
 .tag-review   { color: #8a6d00; border-color: #e6cf7a; background-color: #fffaeb; }
 .tag-workshop { color: #455a64; border-color: #b0bec5; }
 
